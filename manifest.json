@@ -1,0 +1,20 @@
+{
+  "name": "الأكاديمية التفاعلية للمناورات التكتيكية — م.أ محمد معروف",
+  "short_name": "المناورات 5090",
+  "description": "تطبيق تعليمي تفاعلي للمناورات التكتيكية البحرية ولوحة 5090 — إعداد ملازم أول / محمد معروف",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050f1a",
+  "theme_color": "#050f1a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأكاديمية التفاعلية للمناورات التكتيكية — إعداد ملازم أول / محمد معروف</title>
+<style>
+  :root {
+    --bg: #050f1a;
+    --panel: #0b1d2e;
+    --panel-2: #11283e;
+    --panel-3: #16334e;
+    --border: #1e4566;
+    --text: #eef6fc;
+    --muted: #98b9d4;
+    --accent: #38bdf8;
+    --accent-2: #22d3ee;
+    --gold: #f59e0b;
+    --gold-soft: #fde68a;
+    --green: #10b981;
+    --red: #f43f5e;
+    --purple: #a78bfa;
+    --board-bg: #061824;
+    --radius: 14px;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: radial-gradient(circle at top right, #0e2c46 0%, var(--bg) 52%, #030910 100%);
+    color: var(--text);
+    font-family: "Segoe UI", Tahoma, Arial, "Noto Naskh Arabic", sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  .container { max-width: 1300px; margin: 0 auto; padding: 14px 16px 40px; }
+
+  /* HERO WITH NAVAL CREST LOGO */
+  header.hero {
+    background: linear-gradient(135deg, rgba(11,29,46,.98), rgba(7,21,34,.95));
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 12% 20%, rgba(56,189,248,0.12), transparent 45%),
+                radial-gradient(circle at 88% 80%, rgba(245,158,11,0.1), transparent 40%);
+    pointer-events: none;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .logo-crest {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(1.18rem, 2.2vw, 1.65rem);
+    color: #fff;
+  }
+  .hero p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .author-badge {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(14,116,144,0.18));
+    border: 1px solid rgba(245,158,11,0.55);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+  }
+  .author-badge .rank {
+    font-size: 0.78rem;
+    color: var(--gold-soft);
+    display: block;
+    line-height: 1.2;
+  }
+  .author-badge .name {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+  }
+
+  /* TABS */
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  nav.tabs button {
+    flex: 1 1 200px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  nav.tabs button:hover { border-color: var(--accent); color: #fff; }
+  nav.tabs button.active {
+    background: linear-gradient(135deg, #0284c7, #0e7490);
+    border-color: #7dd3fc;
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(2, 132, 199, 0.35);
+  }
+  .tab-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.16);
+    font-size: 0.8rem;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px);} to { opacity: 1; transform: translateY(0);} }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 17px 19px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 14px; }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.12rem;
+    color: var(--accent-2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 { margin: 12px 0 6px; font-size: 0.98rem; color: #f8fafc; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.86rem; }
+
+  .intro-banner {
+    background: linear-gradient(135deg, rgba(2,132,199,0.16), rgba(16,185,129,0.1));
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+  }
+
+  /* PILLS & BUTTONS */
+  .zone-pills, .prob-pills, .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .pill {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-family: inherit;
+    transition: all 0.18s ease;
+  }
+  .pill:hover { border-color: var(--accent); background: var(--panel-3); }
+  .pill.active {
+    background: #0284c7;
+    border-color: #7dd3fc;
+    color: #fff;
+    font-weight: 700;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .btn {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 0.87rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.18s ease;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--panel-3); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0891b2);
+    border-color: #38bdf8;
+  }
+  .btn-gold {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.55);
+    color: var(--gold-soft);
+  }
+  .badge {
+    font-size: 0.78rem;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #bae6fd;
+    white-space: nowrap;
+  }
+  .badge-gold {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.5);
+    color: var(--gold-soft);
+  }
+
+  /* BOARD */
+  .board-wrap {
+    position: relative;
+    background: var(--board-bg);
+    border: 1px solid #1f6082;
+    border-radius: 14px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .board-wrap.clickable { cursor: pointer; }
+  .board-wrap svg { display: block; width: 100%; height: auto; }
+  .tap-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 14px;
+    background: rgba(14, 116, 144, 0.24);
+    border-top: 1px solid #1f6082;
+    font-size: 0.83rem;
+    color: #bae6fd;
+  }
+
+  /* TOC */
+  .search-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #06131f;
+    color: #fff;
+    font-size: 0.92rem;
+    font-family: inherit;
+    margin-bottom: 12px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 12px;
+  }
+  .toc-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .toc-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .toc-card h3 {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .toc-card ul { margin: 0; padding-right: 18px; font-size: 0.87rem; color: #dbeafe; }
+  .toc-card li { margin-bottom: 5px; }
+  .toc-cta {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: var(--gold-soft);
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  /* EXPLANATION BOXES */
+  .step-box {
+    background: var(--panel-2);
+    border-right: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .when-box {
+    margin-top: 9px;
+    padding: 10px 12px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 9px;
+    color: #fef3c7;
+    font-size: 0.88rem;
+  }
+  .example-box {
+    margin-top: 9px;
+    padding: 10px 12px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    border-radius: 9px;
+    color: #d1fae5;
+    font-size: 0.88rem;
+  }
+  .why-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: rgba(16, 185, 129, 0.13);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 8px;
+    color: #d1fae5;
+    font-size: 0.9rem;
+  }
+
+  /* NOMOGRAM CALC */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .calc-field label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .calc-field input {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #06131f;
+    color: #fff;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .calc-result {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 10px;
+    padding: 10px 12px;
+    color: #e0f2fe;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  /* TABLES & GLOSSARY */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    margin-top: 8px;
+  }
+  table.clean th, table.clean td {
+    border: 1px solid var(--border);
+    padding: 7px 9px;
+    text-align: center;
+    vertical-align: top;
+  }
+  table.clean th { background: rgba(2, 132, 199, 0.25); color: #bae6fd; }
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .glossary-item {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+  .glossary-item .sym { font-weight: 800; color: var(--gold); font-size: 0.95rem; }
+
+  /* PROBLEMS */
+  .givens-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .given-item {
+    background: rgba(7, 19, 31, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 0.8rem;
+  }
+  .given-item strong { display: block; color: var(--accent-2); font-size: 0.85rem; }
+  .step-progress {
+    width: 100%;
+    height: 7px;
+    background: #081521;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+  }
+  .step-progress > div {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #22d3ee, #10b981);
+    transition: width 0.28s ease;
+  }
+  .step-list { margin: 10px 0 0; padding: 0; list-style: none; max-height: 220px; overflow-y: auto; }
+  .step-list li {
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: rgba(7, 19, 31, 0.55);
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .step-list li.done { color: var(--text); background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.25); }
+  .step-list li.current { color: #fff; background: rgba(56, 189, 248, 0.2); border-color: var(--accent); font-weight: 700; }
+  .dot-color { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+  .answer-box {
+    margin-top: 10px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 10px;
+    padding: 11px 13px;
+    color: #fef3c7;
+    font-size: 0.9rem;
+  }
+
+  /* QUIZZES */
+  .quiz-card {
+    background: linear-gradient(180deg, #0d2236, #091a2a);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-top: 14px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-q {
+    background: rgba(17, 40, 62, 0.72);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 12px 14px;
+    margin-top: 11px;
+  }
+  .quiz-q p { margin: 0 0 9px; font-weight: 700; font-size: 0.92rem; color: #f8fafc; }
+  .quiz-opts { display: grid; gap: 7px; }
+  .quiz-opt {
+    text-align: right;
+    cursor: pointer;
+    padding: 9px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #071522;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.87rem;
+    transition: all 0.16s ease;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: #0f2a42; }
+  .quiz-opt.correct { background: rgba(16,185,129,0.22); border-color: #10b981; color: #d1fae5; font-weight: 700; }
+  .quiz-opt.wrong { background: rgba(244,63,94,0.22); border-color: #f43f5e; color: #ffe4e6; }
+  .quiz-feedback {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .quiz-feedback.ok { display: block; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); color: #d1fae5; }
+  .quiz-feedback.bad { display: block; background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.35); color: #ffe4e6; }
+
+  .formation-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .form-mini {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .form-mini svg { width: 100%; height: 84px; display: block; margin-bottom: 4px; }
+  .vec-anim { stroke-dasharray: 900; stroke-dashoffset: 900; animation: drawLine 0.55s ease forwards; }
+  @keyframes drawLine { to { stroke-dashoffset: 0; } }
+  footer.app-footer {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.84rem;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+<meta name="theme-color" content="#050f1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="المناورات 5090">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+<div class="container">
+  <!-- HERO HEADER WITH CUSTOM NAVAL LOGO -->
+  <header class="hero">
+    <div class="brand-lockup">
+      <svg class="logo-crest" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="شعار المناورات التكتيكية">
+        <defs>
+          <linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <radialGradient id="radarBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#0e3a59"/>
+            <stop offset="100%" stop-color="#051320"/>
+          </radialGradient>
+        </defs>
+        <!-- Outer Compass Shield -->
+        <circle cx="50" cy="50" r="46" fill="url(#radarBg)" stroke="url(#crestGrad)" stroke-width="3.2"/>
+        <circle cx="50" cy="50" r="39" fill="none" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3,2"/>
+        <!-- Cardinal Compass Rays -->
+        <polygon points="50,6 54,20 46,20" fill="url(#crestGrad)"/>
+        <polygon points="50,94 54,80 46,80" fill="#38bdf8"/>
+        <polygon points="6,50 20,46 20,54" fill="#38bdf8"/>
+        <polygon points="94,50 80,46 80,54" fill="#38bdf8"/>
+        <!-- Stylized Anchor + Radar Cross -->
+        <circle cx="50" cy="29" r="5" fill="none" stroke="url(#crestGrad)" stroke-width="2.6"/>
+        <line x1="50" y1="34" x2="50" y2="70" stroke="url(#crestGrad)" stroke-width="3.4" stroke-linecap="round"/>
+        <line x1="38" y1="43" x2="62" y2="43" stroke="url(#crestGrad)" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M 31 61 C 33 74, 67 74, 69 61" fill="none" stroke="url(#crestGrad)" stroke-width="3.2" stroke-linecap="round"/>
+        <polygon points="28,60 35,58 32,65" fill="url(#crestGrad)"/>
+        <polygon points="72,60 65,58 68,65" fill="url(#crestGrad)"/>
+      </svg>
+      <div>
+        <h1>الأكاديمية التفاعلية للمناورات التكتيكية البحرية</h1>
+        <p>دليل تعليمي تفاعلي مبسّط من الصفر وحتى الاحتراف — فهرس منظم، شرح شامل للوحة 5090 ومقاييسها، مسائل بالرسم خطوة بخطوة، واختبارات بالتصحيح الفوري.</p>
+      </div>
+    </div>
+
+    <div class="author-badge">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2L15 8.5L22 9.3L16.8 14L18.2 21L12 17.5L5.8 21L7.2 14L2 9.3L9 8.5L12 2Z" fill="#f59e0b" stroke="#fde68a" stroke-width="1"/>
+      </svg>
+      <div>
+        <span class="rank">إعداد وتصميم</span>
+        <span class="name">ملازم أول / محمد معروف</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION: 1) الفهرس أولاً 2) الأساسيات 3) المسائل والاختبارات -->
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="toc"><span class="tab-num">1</span> الفهرس الكامل للمادة</button>
+    <button data-tab="basics"><span class="tab-num">2</span> الأساسيات ولوحة 5090</button>
+    <button data-tab="problems"><span class="tab-num">3</span> المسائل التفاعلية والاختبار</button>
+  </nav>
+
+  <!-- ==================== TAB 1: TABLE OF CONTENTS (FIRST!) ==================== -->
+  <section id="tab-toc" class="tab-panel active">
+    <div class="card">
+      <h2>الفهرس الكامل للمادة العلمية (من الصفر حتى التطبيقات المتقدمة)</h2>
+      <div class="intro-banner">
+        <strong>إزاي تذاكر أو تشرح المنهج ده بالترتيب الصح؟</strong> ابدأ دائماً بـ <strong>الأساسيات ولوحة 5090</strong> عشان تفهم الفكرة والرموز والمقاييس، بعدها ادخل على <strong>الحركة النسبية</strong>، ثم <strong>المناورات التكتيكية والهروب</strong>، وفي الآخر طبّق في <strong>المسائل التفاعلية</strong> واختبر نفسك في كل حالة.
+      </div>
+      <input type="text" class="search-input" id="tocSearch" placeholder="ابحث عن أي موضوع في الفهرس (مثال: كريلوف، طوربيد، هاربون، هل، تعرج، دخان، لوحة 5090)...">
+      <div class="filter-pills" id="tocFilters"></div>
+      <div class="toc-grid" id="tocGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>نماذج التشكيلات البحرية القياسية (نظرة سريعة)</h2>
+      <p class="small muted" style="margin-top:0;">في الإبحار الجماعي نستخدم رمزين أساسيين: <strong>D</strong> = المسافة القياسية بين السفن المتتالية، و<strong>I</strong> = المسافة البينية للمناورة بين الفصائل أو المجموعات.</p>
+      <div class="formation-strip" id="formationStrip"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: BASICS & MANEUVERING BOARD 5090 ==================== -->
+  <section id="tab-basics" class="tab-panel">
+    <div class="card" style="margin-bottom:14px;">
+      <h2>يعني إيه مناورات تكتيكية أصلاً؟ (شرح كأنك بتسمع الموضوع لأول مرة)</h2>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="step-box" style="margin-top:0;">
+          <strong>1) الفكرة ببساطة شديدة</strong>
+          <p class="small" style="margin:6px 0 0;">تخيل إنك سايق عربية على طريق وعايز تلحق عربية تانية ماشية جنبك أو تهرب منها أو تفضل ماشي جنبها بنفس المسافة. في البحر نفس الكلام بالظبط! <strong>المناورات التكتيكية البحرية</strong> هي الطريقة اللي بنحسب بيها: <strong>ألف الدفة كام درجة (خط السير)</strong> و<strong>أزود أو أقلل السرعة كام عقدة</strong> علشان سفينتنا تنفّذ المهمة المطلوبة (اعتراض، اقتراب، هروب، استكشاف، إطلاق سلاح، أو تظبيط الريح لهبوط الطائرة الهل) بأقل وقت وأعلى أمان.</p>
+        </div>
+        <div class="step-box" style="margin-top:0;border-right-color:#f59e0b;">
+          <strong>2) ليه بنستخدم ورقة مخصوصة اسمها لوحة المناورات 5090؟</strong>
+          <p class="small" style="margin:6px 0 0;">لأن في البحر السفينة والهدف <strong>الاتنين بيتحركوا في نفس الوقت</strong>. لو حاولت ترسمهم على خريطة عادية هتحتاج تحسب مكان كل سفينة كل دقيقة وهتتلخبط جداً. ورقة <strong>Maneuvering Board 5090 (WOBZP51)</strong> بتحل اللغز ده في ثوانٍ: بتثبت سفينة واحدة في المركز وتوريك حركة التانية <strong>بالنسبة لها</strong> (حركة نسبية) جوه مثلث سرعات بسيط، فتطلع النتيجة بالمسطرة والبرجل فوراً!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>استكشف لوحة المناورات 5090 بالضغط عليها</h2>
+        <div class="zone-pills" id="zonePills"></div>
+        <div class="board-wrap clickable" id="basicsBoardWrap">
+          <svg id="basicsSvg" viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="tap-hint">
+            <span>اضغط على أي جزء أو مقياس في اللوحة لمعرفة وظيفته ومتى يُستخدم</span>
+            <span id="basicsActiveLabel" style="font-weight:700;color:#fde68a;">الدوائر المتحدة المركز</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" id="zoneDetailCard">
+          <h2 id="zoneTitle">الدوائر المتحدة المركز (1–10)</h2>
+          <p class="small" id="zoneBody"></p>
+          <div class="when-box" id="zoneWhen"></div>
+          <div class="example-box" id="zoneExample"></div>
+        </div>
+
+        <div class="card">
+          <h2>ملخص سريع: كل مقياس على اللوحة وبنستخدمه إمتى؟</h2>
+          <table class="clean">
+            <thead>
+              <tr><th>المقياس / الجزء</th><th>بنقيس بيه إيه؟</th><th>بنستخدمه إمتى؟</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>الدوائر 1–10</strong></td><td>المسافة (فولاج/ميل/ياردة) والسرعة (عقدة)</td><td>مع كل رسمة: لتوقيع موقع السفينة والهدف أو أطوال أضلاع مثلث السرعات.</td></tr>
+              <tr><td><strong>دايرة البوصلة 000°–360°</strong></td><td>الاتجاهات الحقيقية وخطوط السير</td><td>لما تقرأ أو توقّع أي اتجاه بالنسبة للشمال الحقيقي (090° شرق، 180° جنوب...).</td></tr>
+              <tr><td><strong>الأشعة القُطرية كل 10°</strong></td><td>خطوط الاتجاه وزوايا المقدم</td><td>لما تستقبل رصد رادار سريع أو تحدد زاوية المقدم (أحمر يسار / أخضر يمين).</td></tr>
+              <tr><td><strong>مقياس 2:1</strong></td><td>ضعف الدوائر (0 إلى 20)</td><td>لما السرعة أو المسافة تزيد عن 10 وتوصل لحد 20 (مثلاً 16 عقدة).</td></tr>
+              <tr><td><strong>مقياس 3:1</strong></td><td>3 أضعاف الدوائر (0 إلى 30)</td><td>للسرعات المتوسطة والعالية لحد 30 عقدة أو مسافات لحد 30 ميل/فولاج.</td></tr>
+              <tr><td><strong>مقياس 4:1</strong></td><td>4 أضعاف الدوائر (0 إلى 40)</td><td>للسفن السريعة والطائرات الهل (لحد 40 عقدة) أو مسافات حتى 40.</td></tr>
+              <tr><td><strong>مقياس 5:1</strong></td><td>5 أضعاف الدوائر (0 إلى 50)</td><td>للمسافات والسرعات الكبيرة جداً (لحد 50، أو 500 لو ضربت ×10).</td></tr>
+              <tr><td><strong>المقياس اللوغاريتمي + قاعدة ÷6</strong></td><td>الزمن / المسافة / السرعة</td><td>لما تعرف حاجتين وعايز التالتة فوراً، و<strong>(السرعة ÷ 6)</strong> لتحويل العقدة إلى فولاج/دقيقة.</td></tr>
+              <tr><td><strong>جداول TIME/BRG/RNG</strong></td><td>الوقت / الاتجاه / المدى</td><td>لما تتابع هدف بالرادار وتسجل قراءاته كل كام دقيقة قبل ما توقّعها.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>جرّب بنفسك: حاسبة المقياس اللوغاريتمي (T / D / S)</h2>
+          <div class="when-box" style="margin:0 0 10px;">
+            <strong>القاعدة الذهبية لتحويل السرعة إلى فولاج/دقيقة (اقسم على 6):</strong><br>
+            لأن <strong>1 ميل بحري = 10 فولاج</strong> و<strong>1 ساعة = 60 دقيقة</strong>:<br>
+            <strong>السرعة (فولاج/دقيقة) = السرعة (عقدة) × 10 ÷ 60 = السرعة (عقدة) ÷ 6</strong><br>
+            مثال: <strong>12 عقدة ÷ 6 = 2 فولاج/دقيقة</strong> | <strong>24 عقدة ÷ 6 = 4 فولاج/دقيقة</strong> | <strong>21 عقدة ÷ 6 = 3.5 فولاج/دقيقة</strong>.
+          </div>
+          <p class="small muted" style="margin:0 0 8px;">المعادلة الأساسية للوحة: <strong>المسافة (ميل) = (السرعة × الزمن بالدقائق) ÷ 60</strong> — وبالفولاج: <strong>(السرعة ÷ 6) × الزمن</strong>. اكتب أي قيمتين وسيب التالتة فاضية:</p>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="calcSpd">السرعة (عقدة / SPEED)</label>
+              <input type="number" id="calcSpd" value="24" step="0.5" min="0">
+            </div>
+            <div class="calc-field">
+              <label for="calcTime">الزمن (دقيقة / TIME)</label>
+              <input type="number" id="calcTime" value="20" step="0.5" min="0">
+            </div>
+            <div class="calc-field">
+              <label for="calcDist">المسافة (ميل / DIST)</label>
+              <input type="number" id="calcDist" placeholder="سيُحسب تلقائياً" step="0.1" min="0">
+            </div>
+          </div>
+          <div class="controls" style="margin:6px 0 4px;">
+            <button class="btn btn-primary" id="calcBtn">احسب القيمة المفقودة</button>
+            <button class="btn" id="calcClearDist">احسب المسافة</button>
+            <button class="btn" id="calcClearTime">احسب الزمن</button>
+            <button class="btn" id="calcClearSpd">احسب السرعة</button>
+          </div>
+          <div class="calc-result" id="calcResult">النتيجة: المسافة = 8.0 ميل بحري (80 فولاج) خلال 20 دقيقة بسرعة 24 عقدة.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>قاموس الرموز الأساسية (احفظها قبل حل المسائل)</h2>
+      <div class="controls" style="margin:6px 0 8px;">
+        <button class="pill active" id="symArBtn">الرموز العربية</button>
+        <button class="pill" id="symEnBtn">الرموز الإنجليزية (NATO)</button>
+      </div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </div>
+
+    <div class="quiz-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;color:#ddd6fe;">اختبار سريع على الأساسيات ولوحة 5090</h2>
+        <span class="badge badge-gold" id="basicsQuizScore">النتيجة: 0 / 3</span>
+      </div>
+      <div id="basicsQuizContainer"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: INTERACTIVE PROBLEMS & PER-CASE QUIZZES ==================== -->
+  <section id="tab-problems" class="tab-panel">
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;">اختر الحالة ثم اضغط على اللوحة ليرسم لك كل ضلع بالترتيب</h2>
+        <span class="badge badge-gold" id="totalQuizScore">إجمالي درجات الاختبارات: 0 / 12</span>
+      </div>
+      <div class="prob-pills" id="probPills"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h2 id="probTitle" style="margin:0;"></h2>
+          <span class="badge" id="stepCounter">خطوة 0 / 0</span>
+        </div>
+        <div class="board-wrap clickable" id="probBoardWrap" title="اضغط هنا لإظهار الضلع التالي">
+          <svg id="probSvg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div class="tap-hint">
+            <span id="tapPrompt">اضغط في أي مكان على الصورة لإظهار الضلع التالي بالترتيب</span>
+            <span id="scaleBadge" style="color:#fde68a;font-weight:700;"></span>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-primary" id="nextStepBtn">الخطوة التالية ◀</button>
+          <button class="btn" id="prevStepBtn">▶ السابقة</button>
+          <button class="btn" id="autoPlayBtn">تشغيل تلقائي</button>
+          <button class="btn" id="resetBtn">إعادة من الصفر</button>
+          <button class="btn btn-gold" id="toggleAnswerBtn">إظهار / إخفاء النتيجة النهائية</button>
+        </div>
+        <div class="step-progress"><div id="stepBar" style="width:0%"></div></div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>معطيات المسألة والمطلوب</h2>
+          <div class="givens-grid" id="givensGrid"></div>
+          <div id="probGoal" class="small" style="color:#bae6fd;"></div>
+        </div>
+
+        <div class="card">
+          <h2>شرح الخطوة الحالية (وليه حركنا الضلع كده؟)</h2>
+          <div id="currentStepBox" class="step-box"></div>
+          <div id="finalAnswerBox" class="answer-box" style="display:none;"></div>
+          <h3 style="margin-top:14px;">تسلسل الأضلاع المرسومة (اضغط للقفز لأي خطوة)</h3>
+          <ul class="step-list" id="stepList"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PER-CASE QUIZ -->
+    <div class="quiz-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;color:#ddd6fe;" id="caseQuizTitle">اختبر فهمك في هذه الحالة (مع التصحيح الفوري)</h2>
+        <span class="badge" id="caseQuizScore">درجة الحالة: 0 / 2</span>
+      </div>
+      <div id="caseQuizContainer"></div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    الأكاديمية التفاعلية للمناورات التكتيكية البحرية ولوحة <strong>Maneuvering Board 5090</strong> — إعداد <strong>ملازم أول / محمد معروف</strong>
+  </footer>
+</div>
+
+<script>
+// ==================== HELPERS ====================
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent = null) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function polar(cx, cy, r, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+function ensureArrowMarker(svg, id, color) {
+  let defs = svg.querySelector("defs");
+  if (!defs) defs = el("defs", {}, svg);
+  const m = el("marker", {
+    id, viewBox: "0 0 10 10", refX: "8.5", refY: "5",
+    markerWidth: "6.5", markerHeight: "6.5", orient: "auto-start-reverse"
+  }, defs);
+  el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: color }, m);
+}
+function switchTab(tabId) {
+  document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+}
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+// ==================== TAB 1: TOC (NO SOURCES!) ====================
+const TOC_SECTIONS = [
+  {
+    cat: "الأساسيات",
+    title: "1. المقدمة والأساسيات ولوحة المناورات 5090",
+    items: [
+      "يعني إيه مناورات تكتيكية بحرية وليه بنستخدمها في البحر",
+      "اسم لوحة المناورات (Maneuvering Board 5090 / WOBZP51) وفكرة تقسيمها القطبي",
+      "شرح تفصيلي لكل مقياس على اللوحة (1–10، البوصلة، مقاييس النسبة، اللوغاريتمي، الجداول) ومتى نستخدم كلاً منها",
+      "معادلات الاتجاه، زاوية المقدم (ق.م = ج - ك.م)، والمدى"
+    ],
+    goTab: "basics"
+  },
+  {
+    cat: "الحركة النسبية",
+    title: "2. الأسس النظرية للمناورة أحادية وثنائية الجانب",
+    items: [
+      "الهدف الثابت (أحادية الجانب): السرعة الطولية والجانبية ومعدل تغير الاتجاه",
+      "الحركة النسبية (ثنائية الجانب): مثلث الموقع، مثلث السرعات، ومثلث الحركة",
+      "التوقيع المباشر على لوحة المناورات مقابل التوقيع العكسي على الخريطة",
+      "استخدام منضدة التوقيع القتالي (DRT) وجدول الـ 10 متغيرات"
+    ],
+    goTab: "problems", goProb: 0
+  },
+  {
+    cat: "المناورات التكتيكية",
+    title: "3. المناورات التكتيكية بخطوط سير ثابتة (الحالات الـ 6)",
+    items: [
+      "إيجاد المسافة الجديدة وزاوية تغير الاتجاه بعد زمن محدد",
+      "مخاريط خطوط السير (Cones of Courses) والزاوية الحرجة للهدف",
+      "المرور أمام وخلف الهدف بأقصى أو أقل مسافة ممكنة (CPA)",
+      "الاقتراب والابتعاد بأقل زمن ممكن وتغيير زاوية المقدم",
+      "الهروب من سفينة أبطأ (دائرة الأمان) والهروب من سفينة أسرع (قطاعي الأمان)"
+    ],
+    goTab: "problems", goProb: 2
+  },
+  {
+    cat: "الاستكشاف والبحث",
+    title: "4. الاستكشاف والبحث عن العدو والدوريات",
+    items: [
+      "الاستكشاف على اتجاه معين ثم العودة والانضمام للتشكيل بأقل زمن",
+      "دائرة التقابل (أبولونيوس) لحساب إمكانية الاعتراض",
+      "البحث عند الطلب (On-Demand Search) والبحث الاختباري عن الغواصات",
+      "البحث على خط السير المحتمل للعدو، الحلزوني، الستاري، والمروحي",
+      "خطوط الدورية والمراقبة وإثبات قانون الانتشار وحسابات خط المرور"
+    ],
+    goTab: "problems", goProb: 5
+  },
+  {
+    cat: "الدعم الملاحي",
+    title: "5. الدعم الملاحي للتسليح (المدفعية، الطوربيد، الصواريخ)",
+    items: [
+      "الدعم الملاحي أثناء الضرب على أهداف سطحية وعلى الأغراض الساحلية",
+      "الهجوم بالطوربيد بخط سير الانفصال وخط الحد الأقصى للاقتراب (L.L.O.A)",
+      "الهجوم الصاروخي: مناطق RBL و BOL والإطلاق المتزامن (Ripple / STOT / DTOT)",
+      "القطاعات المحظورة والخطرة وأنماط البحث (REC / BNG / ELL)"
+    ]
+  },
+  {
+    cat: "الدعم الملاحي",
+    title: "6. الدعم الملاحي للطيران (الهليكوبتر والمقاتلات)",
+    items: [
+      "إيجاد خط سير وسرعة هبوط الطائرة الهل بطريقة DOT METHOD",
+      "جهاز الاتزان (Glide Slope Stabilizer)، علامات السطح وإضاءته",
+      "الرياح النسبية المطلوبة للهبوط وتوجيه المقاتلات والدفاع الجوي عن التشكيل"
+    ],
+    goTab: "problems", goProb: 4
+  },
+  {
+    cat: "الإبحار الجماعي",
+    title: "7. الإبحار الجماعي والتشكيلات وطرق الدوران السبعة",
+    items: [
+      "أشكال التشكيلات القياسية (Column, Line Abreast, Line of Bearing, Diamond, Divisions)",
+      "الاحتفاظ بالموقع مع سفينة القيادة عند تغيير خط السير أو السرعة",
+      "طرق الدوران السبعة: معاً، على التوالي، المروحة، على مرتين، طريقة كريلوف، عكس خط السير، الخط الفاصل"
+    ],
+    goTab: "problems", goProb: 1
+  },
+  {
+    cat: "مناورات متقدمة",
+    title: "8. مناورات التعرج (Zigzagging) وستائر الدخان",
+    items: [
+      "أنواع السير المتعرج: المدفعي، ضد الغواصات، وقصير المدى",
+      "خط السير الرئيسي، الجداول التكتيكية، وتمارين وحسابات المناورة المتعرجة",
+      "ستائر الدخان: مثلث ومعين الدخان، انجراف الريح، وزمن الاستمرار حسب مقياس بوفورت"
+    ]
+  },
+  {
+    cat: "خصائص السفينة",
+    title: "9. عناصر حركة السفينة والمعايرة والتدريبات",
+    items: [
+      "تحديد عناصر حركة العدو (3 اتجاهات + مدى، تقاطع الاتجاهات، تغيير السرعة)",
+      "الميل العياري، إزالة تأثير التيار، ومعايرة العداد (اللوج)",
+      "تمارين عملية واختبارات تطبيقية للتثبيت والشرح"
+    ]
+  }
+];
+
+const tocCats = ["الكل", ...new Set(TOC_SECTIONS.map(s => s.cat))];
+let activeTocCat = "الكل";
+const tocFilters = document.getElementById("tocFilters");
+tocCats.forEach(c => {
+  const b = document.createElement("button");
+  b.className = "pill" + (c === "الكل" ? " active" : "");
+  b.textContent = c;
+  b.addEventListener("click", () => {
+    activeTocCat = c;
+    tocFilters.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.textContent === c));
+    renderToc();
+  });
+  tocFilters.appendChild(b);
+});
+
+function renderToc() {
+  const q = document.getElementById("tocSearch").value.trim().toLowerCase();
+  const grid = document.getElementById("tocGrid");
+  const filtered = TOC_SECTIONS.filter(s => {
+    const matchCat = activeTocCat === "الكل" || s.cat === activeTocCat;
+    const blob = (s.title + " " + s.items.join(" ") + " " + s.cat).toLowerCase();
+    return matchCat && (!q || blob.includes(q));
+  });
+  grid.innerHTML = filtered.length
+    ? filtered.map((s, idx) => `
+      <div class="toc-card">
+        <h3><span>${s.title}</span></h3>
+        <ul>${s.items.map(i => `<li>${i}</li>`).join("")}</ul>
+        ${s.goTab ? `<button class="toc-cta" data-gotab="${s.goTab}" ${s.goProb !== undefined ? `data-goprob="${s.goProb}"` : ""}>افتح الشرح التفاعلي لهذا القسم ←</button>` : ""}
+      </div>`).join("")
+    : `<p class="muted">لا توجد نتائج مطابقة للبحث.</p>`;
+
+  grid.querySelectorAll(".toc-cta").forEach(btn => {
+    btn.addEventListener("click", () => {
+      switchTab(btn.dataset.gotab);
+      if (btn.dataset.goprob !== undefined) {
+        selectProblem(Number(btn.dataset.goprob));
+      }
+    });
+  });
+}
+document.getElementById("tocSearch").addEventListener("input", renderToc);
+renderToc();
+
+// Mini formation SVGs
+const FORMATIONS = [
+  { name: "Column (صف رأسي)", pts: [[50,15],[50,35],[50,55],[50,75]] },
+  { name: "Line Abreast (صف عرضي)", pts: [[20,45],[40,45],[60,45],[80,45]] },
+  { name: "Line of Bearing (خط اتجاه)", pts: [[25,20],[40,36],[55,52],[70,68]] },
+  { name: "Diamond (تشكيل ماسي)", pts: [[50,12],[22,42],[78,42],[50,72]] },
+  { name: "Divisions Column (فصائل)", pts: [[30,18],[30,42],[30,66],[70,18],[70,42],[70,66]] }
+];
+document.getElementById("formationStrip").innerHTML = FORMATIONS.map(f => {
+  const ships = f.pts.map(([x,y]) => `<polygon points="${x},${y-6} ${x+4},${y+5} ${x-4},${y+5}" fill="#38bdf8"/>`).join("");
+  return `<div class="form-mini"><svg viewBox="0 0 100 85" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="85" rx="6" fill="#061824"/>${ships}</svg><div>${f.name}</div></div>`;
+}).join("");
+
+// ==================== TAB 2: BASICS & MANEUVERING BOARD 5090 ====================
+const BOARD_ZONES = [
+  {
+    id: "rings",
+    label: "الدوائر 1–10",
+    title: "الدوائر المتحدة المركز (Distance & Speed Rings 1–10)",
+    body: "تخيلها زي المسطرة بس بشكل دوائر خارجة من نقطة الصفر (المركز). المسافة بين كل دائرة واللي بعدها متساوية تماماً، وعددهم 10 دوائر. نقطة المركز هي النقطة الثابتة اللي بننسب ليها باقي الحركة (غالباً سفينة القيادة أو الهدف).",
+    when: "متى أستخدمها؟ مع بداية كل مسألة بلا استثناء! مرة بنحط عليها المسافات (بالميل أو الفولاج أو الياردة) عشان نعرف موقع السفينتين، ومرة بنحط عليها السرعات (بالعقدة) عشان نرسم مثلث السرعات.",
+    example: "مثال عملي بسيط: لو المسافة في المسألة 60 فولاج، نختار مقياس (10 فولاج لكل دائرة) فنحط النقطة على الدائرة رقم 6. ولو المسافة 120 فولاج، نختار (15 فولاج لكل دائرة) فنحطها على الدائرة رقم 8."
+  },
+  {
+    id: "compass",
+    label: "دايرة البوصلة",
+    title: "دايرة البوصلة الخارجية (True Bearing Ring 000°–360°)",
+    body: "ده الإطار الخارجي للورقة ومقسم زي البوصلة بالظبط إلى 360 درجة: فوق شمال (000°)، يمين شرق (090°)، تحت جنوب (180°)، ويسار غرب (270°)، وكل شرطة صغيرة بتساوي 1 درجة.",
+    when: "متى أستخدمها؟ لما تيجي توقّع خط سير حقيقي لأي سفينة (خ.م أو خ.ك)، أو لما تحسب اتجاه الضلع اللي رسمته: تحط المسطرة المتوازية على الضلع وتزحلقها للمركز، الرقم اللي تقطعه بره هو الاتجاه الحقيقي.",
+    example: "مثال عملي بسيط: لو الرادار قالك الهدف على اتجاه 090°، يبقى الهدف يمينك ناحية الشرق تماماً. ولو إنت هتوصل من الهدف لموقعك، تقف في العكس تماماً عند 270°."
+  },
+  {
+    id: "rays",
+    label: "الأشعة القُطرية",
+    title: "الأشعة القُطرية (Radial Bearing Rays)",
+    body: "هي الخطوط المستقيمة اللي طالعة من المركز ناحية دايرة البوصلة كل 10 درجات (010°، 020°، 030°...). موجودة عشان ما تضيعش وقتك في وضع المسطرة في كل خطوة.",
+    when: "متى أستخدمها؟ لما الرادار يبلغك برصد سريع على زاوية من مضاعفات الـ 10 (مثلاً 040° أو 120° أو 330°)، بتطلع على الشعاع جاهز فوراً، وكمان بتساعدك تعد زوايا المقدم النسبية (أحمر يسار خط السير / أخضر يمين خط السير).",
+    example: "مثال عملي بسيط: لو سفينتك ماشية شمال (000°) والهدف على زاوية مقدم 60° أخضر، يبقى الشعاع المطلوب هو 060° يمين الشمال."
+  },
+  {
+    id: "ratios",
+    label: "مقاييس النسبة 2:1–5:1",
+    title: "مقاييس النسبة الجانبية (Ratio Scales 2:1, 3:1, 4:1, 5:1)",
+    body: "أربعة أشرطة موجودة على يمين ويسار الورقة، كل شريط بيطابق نفس الطول المادي بتاع الـ 10 دوائر، لكن الأرقام مكتوبة عليه مضاعفة: (2:1 لحد 20)، (3:1 لحد 30)، (4:1 لحد 40)، و(5:1 لحد 50).",
+    when: "متى أستخدم كل مقياس؟ حسب أكبر رقم عندك في المسألة! استخدم 2:1 لو سرعتك أو مسافتك بين 11 و20، استخدم 3:1 لو بين 21 و30، استخدم 4:1 لو بين 31 و40 (زي الهليكوبتر أو اللنش السريع)، واستخدم 5:1 لو بين 41 و50 (أو حتى 500 بوضع صفر زيادة).",
+    example: "مثال عملي بسيط: سرعة سفينتك 24 عقدة (أكبر من 10 دوائر)، بدل ما تقسم 24 ÷ 3 = 8 دوائر بدماغك، افتح البرجل على رقم 24 مباشرة من شريط (3:1) وانقله للمركز."
+  },
+  {
+    id: "nomogram",
+    label: "المقياس اللوغاريتمي",
+    title: "المقياس اللوغاريتمي السفلي (Time / Distance / Speed Nomogram)",
+    body: "تلات مساطر أفقية مرسومة أسفل اللوحة: واحدة للزمن بالدقائق (TIME)، واحدة للمسافة (DIST)، وواحدة للسرعة بالعقدة (SPEED). معمولة بطريقة هندسية عشان تحسب معادلة السرعة والمسافة والزمن بلمح البصر بدون آلة حاسبة.",
+    when: "متى أستخدمه؟ في أي لحظة تعرف فيها قيمتين وعايز التالتة: مثلاً معاك السرعة النسبية والزمن وعايز المسافة اللي هتتقطع، أو معاك المسافة النسبية المطلوبة والسرعة وعايز تعرف المناورة هتاخد كام دقيقة.",
+    example: "مثال عملي بسيط: لو السرعة النسبية 21 عقدة والزمن 20 دقيقة، تحط المسطرة بين 21 على شريط SPEED و20 على شريط TIME، هتقطع شريط DIST عند 7 ميل بحري (يعني 70 فولاج)."
+  },
+  {
+    id: "tables",
+    label: "جداول الرصد",
+    title: "جداول تسجيل الأرصاد (TIME / BRG / RNG Tables)",
+    body: "مربعات منظمة فوق وتحت اللوحة بتسجل فيها 3 خانات فقط: الوقت (TIME)، الاتجاه المرصود (BRG)، والمدى/المسافة (RNG).",
+    when: "متى أستخدمها؟ لما تكون واقف على غرفة العمليات أو الممشى وبتتابع هدف بالرادار كل 3 دقائق مثلاً. بدل ما تنسى القراءات أو تتلخبط، بتكتب كل رصد في صف وبعدين توقّعه على الدوائر بالترتيب.",
+    example: "مثال عملي بسيط: الساعة 10:00 (090° / 12 ميل)، الساعة 10:03 (092° / 11 ميل)، الساعة 10:06 (094° / 10 ميل). من 3 نقط بس تقدر ترسم خط سير الهدف الحقيقي!"
+  }
+];
+
+function drawBasicsBoard(activeId) {
+  const svg = document.getElementById("basicsSvg");
+  svg.innerHTML = "";
+  const cx = 300, cy = 285, rMax = 215;
+
+  el("rect", { x: 0, y: 0, width: 600, height: 720, fill: "#061824" }, svg);
+
+  // Tables
+  const gTables = el("g", { class: "zone-g", "data-zone": "tables", style: "cursor:pointer" }, svg);
+  el("rect", { x: 24, y: 12, width: 150, height: 42, rx: 5, fill: activeId==="tables" ? "rgba(56,189,248,.22)" : "rgba(15,43,66,.7)", stroke: activeId==="tables" ? "#38bdf8" : "#1f6082", "stroke-width": activeId==="tables" ? 2.4 : 1 }, gTables);
+  el("text", { x: 99, y: 29, fill: "#bae6fd", "font-size": 10, "text-anchor": "middle", "font-weight": "bold" }, gTables).textContent = "TIME | BRG | RNG";
+  el("line", { x1: 24, y1: 36, x2: 174, y2: 36, stroke: "#1f6082" }, gTables);
+  el("text", { x: 99, y: 49, fill: "#93b4cf", "font-size": 9, "text-anchor": "middle" }, gTables).textContent = "10:00 | 090° | 12.0";
+
+  el("rect", { x: 426, y: 12, width: 150, height: 42, rx: 5, fill: activeId==="tables" ? "rgba(56,189,248,.22)" : "rgba(15,43,66,.7)", stroke: activeId==="tables" ? "#38bdf8" : "#1f6082", "stroke-width": activeId==="tables" ? 2.4 : 1 }, gTables);
+  el("text", { x: 501, y: 29, fill: "#bae6fd", "font-size": 10, "text-anchor": "middle", "font-weight": "bold" }, gTables).textContent = "MANEUVERING BOARD";
+  el("text", { x: 501, y: 47, fill: "#fde68a", "font-size": 10, "text-anchor": "middle", "font-weight": "bold" }, gTables).textContent = "5090 / WOBZP51";
+
+  // Rings
+  const gRings = el("g", { class: "zone-g", "data-zone": "rings", style: "cursor:pointer" }, svg);
+  for (let i = 1; i <= 10; i++) {
+    const r = (i / 10) * rMax;
+    el("circle", {
+      cx, cy, r,
+      fill: activeId==="rings" && i===10 ? "rgba(56,189,248,.08)" : "none",
+      stroke: activeId==="rings" ? "#38bdf8" : (i === 5 || i === 10 ? "#24749c" : "#154059"),
+      "stroke-width": activeId==="rings" ? (i%5===0 ? 2.1 : 1.2) : (i%5===0 ? 1.4 : 0.9)
+    }, gRings);
+    if (i % 2 === 0 || i === 10) {
+      el("text", { x: cx + 5, y: cy - r + 11, fill: activeId==="rings" ? "#fde68a" : "#7dd3fc", "font-size": 9 }, gRings).textContent = String(i);
+    }
+  }
+  el("circle", { cx, cy, r: 4.5, fill: "#f59e0b" }, gRings);
+
+  // Rays
+  const gRays = el("g", { class: "zone-g", "data-zone": "rays", style: "cursor:pointer" }, svg);
+  for (let d = 0; d < 360; d += 10) {
+    const p1 = polar(cx, cy, rMax * 0.1, d);
+    const p2 = polar(cx, cy, rMax, d);
+    el("line", {
+      x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+      stroke: activeId==="rays" ? "#22d3ee" : (d%90===0 ? "#287aa3" : "#12374d"),
+      "stroke-width": activeId==="rays" ? (d%30===0 ? 1.6 : 1) : (d%90===0 ? 1.3 : 0.7)
+    }, gRays);
+  }
+
+  // Compass
+  const gCompass = el("g", { class: "zone-g", "data-zone": "compass", style: "cursor:pointer" }, svg);
+  el("circle", { cx, cy, r: rMax + 14, fill: "none", stroke: activeId==="compass" ? "#f59e0b" : "#1f6082", "stroke-width": activeId==="compass" ? 3 : 1.5 }, gCompass);
+  for (let d = 0; d < 360; d += 5) {
+    const p1 = polar(cx, cy, rMax + (d%10===0 ? 0 : 6), d);
+    const p2 = polar(cx, cy, rMax + 14, d);
+    el("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: activeId==="compass" ? "#fbbf24" : "#3b82a6", "stroke-width": d%30===0 ? 1.6 : 0.8 }, gCompass);
+    if (d % 30 === 0) {
+      const pt = polar(cx, cy, rMax + 27, d);
+      el("text", { x: pt.x, y: pt.y + 4, fill: activeId==="compass" ? "#fde68a" : "#cbd5e1", "font-size": d%90===0 ? 11.5 : 9.5, "font-weight": d%90===0 ? "bold" : "normal", "text-anchor": "middle" }, gCompass).textContent = String(d).padStart(3, "0") + "°";
+    }
+  }
+
+  // Side Ratio Scales
+  const gRatios = el("g", { class: "zone-g", "data-zone": "ratios", style: "cursor:pointer" }, svg);
+  const scales = [
+    { x: 20, label: "2:1", max: 20 },
+    { x: 46, label: "3:1", max: 30 },
+    { x: 554, label: "4:1", max: 40 },
+    { x: 580, label: "5:1", max: 50 }
+  ];
+  scales.forEach(s => {
+    el("rect", { x: s.x - 10, y: 120, width: 20, height: 330, rx: 4, fill: activeId==="ratios" ? "rgba(56,189,248,.24)" : "rgba(12,35,54,.65)", stroke: activeId==="ratios" ? "#38bdf8" : "#1f6082", "stroke-width": activeId==="ratios" ? 2.2 : 1 }, gRatios);
+    el("text", { x: s.x, y: 112, fill: activeId==="ratios" ? "#fde68a" : "#7dd3fc", "font-size": 10, "font-weight": "bold", "text-anchor": "middle" }, gRatios).textContent = s.label;
+    for (let t = 0; t <= 10; t++) {
+      const y = 440 - t * 31;
+      el("line", { x1: s.x - 6, y1: y, x2: s.x + 6, y2: y, stroke: activeId==="ratios" ? "#fff" : "#3b82a6", "stroke-width": 1 }, gRatios);
+      if (t % 2 === 0) {
+        el("text", { x: s.x, y: y - 3, fill: "#cbd5e1", "font-size": 7.5, "text-anchor": "middle" }, gRatios).textContent = String((s.max/10)*t);
+      }
+    }
+  });
+
+  // Bottom Nomogram
+  const gNomo = el("g", { class: "zone-g", "data-zone": "nomogram", style: "cursor:pointer" }, svg);
+  el("rect", { x: 24, y: 555, width: 552, height: 145, rx: 10, fill: activeId==="nomogram" ? "rgba(56,189,248,.18)" : "rgba(12,35,54,.72)", stroke: activeId==="nomogram" ? "#38bdf8" : "#1f6082", "stroke-width": activeId==="nomogram" ? 2.4 : 1.2 }, gNomo);
+  el("text", { x: 300, y: 576, fill: activeId==="nomogram" ? "#fde68a" : "#bae6fd", "font-size": 12, "font-weight": "bold", "text-anchor": "middle" }, gNomo).textContent = "المقياس اللوغاريتمي (المسافة = السرعة × الزمن ÷ 60)";
+  const bars = [
+    { y: 604, name: "TIME (دقيقة)", vals: ["1", "2", "3", "5", "10", "15", "20", "30", "45", "60"] },
+    { y: 642, name: "DIST (ميل)", vals: ["0.5", "1", "2", "3", "5", "10", "15", "20", "30", "50"] },
+    { y: 680, name: "SPEED (عقدة)", vals: ["2", "4", "6", "8", "10", "15", "20", "25", "30", "40"] }
+  ];
+  bars.forEach(b => {
+    el("line", { x1: 118, y1: b.y, x2: 554, y2: b.y, stroke: activeId==="nomogram" ? "#22d3ee" : "#3b82a6", "stroke-width": 1.6 }, gNomo);
+    el("text", { x: 106, y: b.y + 4, fill: "#e2e8f0", "font-size": 9.5, "font-weight": "bold", "text-anchor": "end" }, gNomo).textContent = b.name;
+    b.vals.forEach((v, idx) => {
+      const x = 118 + (idx / (b.vals.length - 1)) * 436;
+      el("line", { x1: x, y1: b.y - 6, x2: x, y2: b.y + 6, stroke: activeId==="nomogram" ? "#fde68a" : "#7dd3fc", "stroke-width": 1.2 }, gNomo);
+      el("text", { x, y: b.y - 9, fill: "#cbd5e1", "font-size": 8.5, "text-anchor": "middle" }, gNomo).textContent = v;
+    });
+  });
+
+  svg.querySelectorAll(".zone-g").forEach(g => {
+    g.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectZone(g.dataset.zone);
+    });
+  });
+}
+
+function selectZone(id) {
+  const z = BOARD_ZONES.find(x => x.id === id) || BOARD_ZONES[0];
+  document.getElementById("zoneTitle").textContent = z.title;
+  document.getElementById("zoneBody").textContent = z.body;
+  document.getElementById("zoneWhen").textContent = z.when;
+  document.getElementById("zoneExample").textContent = z.example;
+  document.getElementById("basicsActiveLabel").textContent = z.label;
+  document.querySelectorAll("#zonePills .pill").forEach(p => p.classList.toggle("active", p.dataset.zone === id));
+  drawBasicsBoard(id);
+}
+
+const zonePillsEl = document.getElementById("zonePills");
+BOARD_ZONES.forEach(z => {
+  const b = document.createElement("button");
+  b.className = "pill";
+  b.dataset.zone = z.id;
+  b.textContent = z.label;
+  b.addEventListener("click", () => selectZone(z.id));
+  zonePillsEl.appendChild(b);
+});
+selectZone("rings");
+
+// Interactive Nomogram Calculator
+function computeNomogram() {
+  const s = parseFloat(document.getElementById("calcSpd").value);
+  const t = parseFloat(document.getElementById("calcTime").value);
+  const d = parseFloat(document.getElementById("calcDist").value);
+  const out = document.getElementById("calcResult");
+  if (!isNaN(s) && !isNaN(t) && isNaN(d)) {
+    const res = (s * t) / 60;
+    out.textContent = `النتيجة: (${s} ÷ 6 = ${(s/6).toFixed(2)} فولاج/دقيقة) ← المسافة = ${(res*10).toFixed(1)} فولاج (${res.toFixed(2)} ميل بحري) خلال ${t} دقيقة.`;
+  } else if (!isNaN(d) && !isNaN(s) && s > 0 && isNaN(t)) {
+    const res = (d * 60) / s;
+    out.textContent = `النتيجة: (${s} ÷ 6 = ${(s/6).toFixed(2)} فولاج/دقيقة) ← الزمن = ${res.toFixed(1)} دقيقة لقطع ${(d*10).toFixed(1)} فولاج (${d} ميل).`;
+  } else if (!isNaN(d) && !isNaN(t) && t > 0 && isNaN(s)) {
+    const res = (d * 60) / t;
+    out.textContent = `النتيجة: السرعة المطلوبة = ${res.toFixed(1)} عقدة لقطع ${d} ميل خلال ${t} دقيقة.`;
+  } else if (!isNaN(s) && !isNaN(t) && !isNaN(d)) {
+    const res = (s * t) / 60;
+    out.textContent = `للتحقق: (${s} ÷ 6 = ${(s/6).toFixed(2)} فولاج/دقيقة) × ${t} دقيقة = ${(res*10).toFixed(1)} فولاج (${res.toFixed(2)} ميل).`;
+  } else {
+    out.textContent = "اكتب قيمتين واترك القيمة الثالثة فارغة للحساب الفوري.";
+  }
+}
+document.getElementById("calcBtn").addEventListener("click", computeNomogram);
+document.getElementById("calcClearDist").addEventListener("click", () => { document.getElementById("calcDist").value = ""; computeNomogram(); });
+document.getElementById("calcClearTime").addEventListener("click", () => { document.getElementById("calcTime").value = ""; computeNomogram(); });
+document.getElementById("calcClearSpd").addEventListener("click", () => { document.getElementById("calcSpd").value = ""; computeNomogram(); });
+
+// Glossary
+const SYMBOLS_AR = [
+  ["م", "نقطة سفينتنا (المناورة)"], ["ك", "نقطة الهدف أو سفينة القيادة"],
+  ["خ.م", "خط السير الحقيقي لسفينتنا"], ["خ.ك", "خط السير الحقيقي للهدف/القيادة"],
+  ["خ.ن", "خط السير النسبي"], ["ع.م", "سرعة سفينتنا (عقدة)"],
+  ["ع.ك", "سرعة الهدف/القيادة (عقدة)"], ["ع.ن", "السرعة النسبية"],
+  ["ق.م / ق.ك", "زاوية المقدم (أحمر يسار / أخضر يمين)"], ["ق.ك.ح", "الزاوية الحرجة للهدف"],
+  ["د1 / د2", "المسافة الابتدائية / النهائية"], ["ث^", "زاوية تغيّر الاتجاه"],
+  ["س.ن", "المسافة النسبية المقطوعة"], ["ت", "زمن تنفيذ المناورة (دقيقة)"],
+  ["د.ل", "أقرب مسافة مرور (CPA)"], ["ف.م", "فولاج (0.1 ميل بحري = 185.2م)"]
+];
+const SYMBOLS_EN = [
+  ["R", "Reference ship (سفينة القيادة/الهدف)"], ["M1, M2", "Maneuvering ship positions (م1، م2)"],
+  ["er", "Speed vector of Reference (متجه سرعة الهدف)"], ["em", "Speed vector of Maneuvering ship (متجه سرعتنا)"],
+  ["rm", "Relative Motion vector (متجه السرعة النسبية)"], ["CPA", "Closest Point of Approach (أقرب مسافة مرور)"],
+  ["TCPA", "Time to CPA (الزمن لأقرب مرور)"], ["DRM", "Direction of Relative Motion (خ.ن)"],
+  ["SRM", "Speed of Relative Motion (ع.ن)"], ["RBL", "Range & Bearing Launch (إطلاق بالمدى والاتجاه)"],
+  ["BOL", "Bearing Only Launch (إطلاق بالاتجاه فقط)"], ["LLOA", "Limiting Line of Approach (الحد الأقصى للاقتراب)"],
+  ["DRT", "Dead Reckoning Tracer (منضدة التوقيع)"], ["D / I", "Standard Distance / Maneuvering Interval"]
+];
+function renderGlossary(list) {
+  document.getElementById("glossaryGrid").innerHTML = list.map(([s, d]) => `<div class="glossary-item"><span class="sym">${s}</span> — ${d}</div>`).join("");
+}
+document.getElementById("symArBtn").addEventListener("click", () => {
+  document.getElementById("symArBtn").classList.add("active");
+  document.getElementById("symEnBtn").classList.remove("active");
+  renderGlossary(SYMBOLS_AR);
+});
+document.getElementById("symEnBtn").addEventListener("click", () => {
+  document.getElementById("symEnBtn").classList.add("active");
+  document.getElementById("symArBtn").classList.remove("active");
+  renderGlossary(SYMBOLS_EN);
+});
+renderGlossary(SYMBOLS_AR);
+
+// Basics Quiz
+const BASICS_QUIZ = [
+  {
+    q: "لو سرعة سفينتك 26 عقدة وعايز توقعها بسرعة على اللوحة من غير ما تقسم ذهنياً، أنهي مقياس نسبة جانبي تختاره؟",
+    opts: ["مقياس 2:1 (حتى 20)", "مقياس 3:1 (حتى 30)", "المقياس اللوغاريتمي فقط"],
+    ans: 1,
+    exp: "لأن الرقم 26 أكبر من 20 وأقل من 30، فمقياس 3:1 هو الأنسب ويديك دقة عالية من غير ما تخرج بره الدائرة 10."
+  },
+  {
+    q: "في مثلث السرعات على لوحة 5090، متجه السرعة النسبية (ع.ن) يُرسم دائماً من فين لفين؟",
+    opts: ["من رأس سرعة الهدف (ع.ك) إلى رأس سرعتنا (ع.م)", "من المركز إلى دائرة 10 مباشرة", "من دائرة البوصلة إلى المقياس اللوغاريتمي"],
+    ans: 0,
+    exp: "القاعدة الذهبية للحركة النسبية: السرعة النسبية دائماً تبدأ من رأس متجه السفينة المرجعية/الهدف (ع.ك) وتنتهي عند رأس متجه السفينة المناورة (ع.م)."
+  },
+  {
+    q: "عايز تعرف هتاخد كام دقيقة عشان تقطع مسافة 6 ميل بسرعة نسبية 18 عقدة بدون آلة حاسبة، بتستخدم إيه؟",
+    opts: ["جداول TIME / BRG / RNG", "المقياس اللوغاريتمي السفلي (TIME / DIST / SPEED)", "الأشعة القُطرية كل 10°"],
+    ans: 1,
+    exp: "المقياس اللوغاريتمي يحل المعادلة (المسافة = السرعة × الزمن ÷ 60) بمسطرة واحدة؛ 6×60÷18 = 20 دقيقة."
+  }
+];
+const basicsAnswers = {};
+function renderBasicsQuiz() {
+  const c = document.getElementById("basicsQuizContainer");
+  c.innerHTML = BASICS_QUIZ.map((item, qi) => {
+    const picked = basicsAnswers[qi];
+    const fbClass = picked === undefined ? "" : (picked === item.ans ? "ok" : "bad");
+    const fbText = picked === undefined ? "" : (picked === item.ans ? "إجابة صحيحة! " + item.exp : "إجابة غير صحيحة. " + item.exp);
+    return `<div class="quiz-q">
+      <p>${qi + 1}) ${item.q}</p>
+      <div class="quiz-opts">
+        ${item.opts.map((o, oi) => {
+          let cls = "quiz-opt";
+          if (picked !== undefined) {
+            if (oi === item.ans) cls += " correct";
+            else if (oi === picked) cls += " wrong";
+          }
+          return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}" ${picked !== undefined ? "disabled" : ""}>${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="quiz-feedback ${fbClass}">${fbText}</div>
+    </div>`;
+  }).join("");
+  const score = Object.entries(basicsAnswers).filter(([qi, oi]) => BASICS_QUIZ[qi].ans === oi).length;
+  document.getElementById("basicsQuizScore").textContent = `النتيجة: ${score} / ${BASICS_QUIZ.length}`;
+  c.querySelectorAll(".quiz-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      basicsAnswers[Number(btn.dataset.qi)] = Number(btn.dataset.oi);
+      renderBasicsQuiz();
+    });
+  });
+}
+renderBasicsQuiz();
+
+// ==================== TAB 3: INTERACTIVE PROBLEMS & QUIZZES ====================
+const PROBLEMS = [
+  {
+    id: "case1",
+    shortTitle: "1. الحالة الأولى (د2 و ث^)",
+    title: "الحالة الأولى: إيجاد المسافة النهائية (د2) وتغيّر الاتجاه (ث^)",
+    scaleLabel: "مقياس المسافة: 15 فولاج/دائرة | السرعة: 3 عقد/دائرة (3:1)",
+    maxRange: 150,
+    goal: "المطلوب: بعد الإبحار 20 دقيقة بسرعة 24 عقدة، كم تصبح المسافة الجديدة (د2) وزاوية تغير الاتجاه (ث^)؟",
+    givens: [
+      ["الهدف مرصود على", "090°"],
+      ["المسافة د1", "120 فولاج"],
+      ["زاوية مقدم الهدف", "60° أحمر"],
+      ["سرعة الهدف ع.ك", "12 عقدة"],
+      ["الاتجاه النسبي", "60° أخضر"],
+      ["سرعتنا / الزمن", "24 عقدة / 20 د"]
+    ],
+    answer: "النتيجة النهائية: المسافة النسبية س.ن = 70 فولاج — المسافة الجديدة د2 = 68 فولاج — زاوية تغير الاتجاه ث^ = 31°.",
+    steps: [
+      {
+        title: "توقيع موقع الهدف (ك) عند المركز",
+        color: "#f59e0b",
+        why: "بنثبت الهدف (ك) في مركز لوحة المناورات حتى تصبح حركة سفينتنا حوله حركة نسبية سهلة القياس بالمسطرة والبرجل.",
+        draw: (svg, cx, cy) => {
+          el("circle", { cx, cy, r: 7, fill: "#f59e0b" }, svg);
+          el("text", { x: cx + 12, y: cy + 4, fill: "#fde68a", "font-size": 12, "font-weight": "bold" }, svg).textContent = "ك (الهدف الثابت)";
+        }
+      },
+      {
+        title: "رسم شعاع المسافة الابتدائية (ك → م1) عند د1 = 120 فولاج",
+        color: "#38bdf8",
+        why: "الهدف مرصود على اتجاه 090° (شرق)، إذن سفينتنا (م1) تقع على الاتجاه العكسي 270° (غرب) بمسافة 120 فولاج (8 دوائر).",
+        draw: (svg, cx, cy, rMax) => {
+          const p = polar(cx, cy, (120/150)*rMax, 270);
+          ensureArrowMarker(svg, "arrBlue1", "#38bdf8");
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#38bdf8", "stroke-width": 3, "marker-end": "url(#arrBlue1)", class: "vec-anim" }, svg);
+          el("circle", { cx: p.x, cy: p.y, r: 5.5, fill: "#38bdf8" }, svg);
+          el("text", { x: p.x, y: p.y - 12, fill: "#7dd3fc", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "م1 (د1=120)";
+        }
+      },
+      {
+        title: "رسم متجه سرعة الهدف (ع.ك = 12 عقدة)",
+        color: "#f43f5e",
+        why: "زاوية مقدم الهدف 60° أحمر (سفينتنا يسار مقدمه بـ 60°)، وبما أننا غربه على 270°، فيكون خط سير الهدف الحقيقي خ.ك = 330°؛ نرسمه من المركز بطول 12 عقدة (4 دوائر بمقياس 3 عقد/دائرة).",
+        draw: (svg, cx, cy, rMax) => {
+          const p = polar(cx, cy, (60/150)*rMax, 330);
+          ensureArrowMarker(svg, "arrRed1", "#f43f5e");
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#f43f5e", "stroke-width": 3, "marker-end": "url(#arrRed1)", class: "vec-anim" }, svg);
+          el("text", { x: p.x - 10, y: p.y - 8, fill: "#fda4af", "font-size": 11, "font-weight": "bold", "text-anchor": "end" }, svg).textContent = "ع.ك (12 / 330°)";
+        }
+      },
+      {
+        title: "رسم متجه سرعة سفينتنا (ع.م = 24 عقدة)",
+        color: "#10b981",
+        why: "الهدف على 090° وباتجاه نسبي 60° أخضر، إذن خط سير سفينتنا خ.م = 030°. نرسمه من نفس أصل مثلث السرعات بطول 24 عقدة (8 دوائر).",
+        draw: (svg, cx, cy, rMax) => {
+          const p = polar(cx, cy, (120/150)*rMax, 30);
+          ensureArrowMarker(svg, "arrGrn1", "#10b981");
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#10b981", "stroke-width": 3, "marker-end": "url(#arrGrn1)", class: "vec-anim" }, svg);
+          el("text", { x: p.x + 8, y: p.y - 6, fill: "#6ee7b7", "font-size": 11, "font-weight": "bold" }, svg).textContent = "ع.م (24 / 030°)";
+        }
+      },
+      {
+        title: "إغلاق مثلث السرعات بضلع السرعة النسبية (ع.ن)",
+        color: "#a78bfa",
+        why: "السرعة النسبية تُرسم دائماً من رأس (ع.ك) إلى رأس (ع.م). طول هذا الضلع يساوي ~21 عقدة، وبالقسمة على 6 (21 ÷ 6 = 3.5 فولاج/دقيقة) خلال 20 دقيقة نقطع مسافة نسبية س.ن = 3.5 × 20 = 70 فولاج.",
+        draw: (svg, cx, cy, rMax) => {
+          const pK = polar(cx, cy, (60/150)*rMax, 330);
+          const pM = polar(cx, cy, (120/150)*rMax, 30);
+          ensureArrowMarker(svg, "arrPur1", "#a78bfa");
+          el("line", { x1: pK.x, y1: pK.y, x2: pM.x, y2: pM.y, stroke: "#a78bfa", "stroke-width": 3, "stroke-dasharray": "6,4", "marker-end": "url(#arrPur1)", class: "vec-anim" }, svg);
+          el("text", { x: (pK.x+pM.x)/2, y: (pK.y+pM.y)/2 - 12, fill: "#ddd6fe", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "ع.ن (21 عقدة)";
+        }
+      },
+      {
+        title: "نقل الموازي من (م1) بطول س.ن = 70 فولاج لتحديد (م2)",
+        color: "#f59e0b",
+        why: "نترجم السرعة النسبية لمسافة فعلية: نرسم موازياً لـ (ع.ن) من موقعنا (م1) بطول 70 فولاج فنصل إلى موقعنا النسبي الجديد (م2).",
+        draw: (svg, cx, cy, rMax) => {
+          const p1 = polar(cx, cy, (120/150)*rMax, 270);
+          const pK = polar(cx, cy, (60/150)*rMax, 330);
+          const pM = polar(cx, cy, (120/150)*rMax, 30);
+          const dx = pM.x - pK.x, dy = pM.y - pK.y;
+          const len = Math.hypot(dx, dy);
+          const distPx = (70/150)*rMax;
+          const p2 = { x: p1.x + dx/len*distPx, y: p1.y + dy/len*distPx };
+          ensureArrowMarker(svg, "arrGold1", "#f59e0b");
+          el("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#f59e0b", "stroke-width": 3.2, "marker-end": "url(#arrGold1)", class: "vec-anim" }, svg);
+          el("circle", { cx: p2.x, cy: p2.y, r: 5.5, fill: "#f59e0b" }, svg);
+          el("text", { x: p2.x - 10, y: p2.y - 12, fill: "#fde68a", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "م2 (س.ن=70)";
+        }
+      },
+      {
+        title: "توصيل (ك → م2) لقراءة د2 = 68 وزاوية التغير ث^ = 31°",
+        color: "#22d3ee",
+        why: "طول (ك–م2) هو المسافة الجديدة د2 = 68 فولاج، والزاوية بين (ك–م1) و(ك–م2) هي تغيّر الاتجاه ث^ = 31°.",
+        draw: (svg, cx, cy, rMax) => {
+          const p1 = polar(cx, cy, (120/150)*rMax, 270);
+          const pK = polar(cx, cy, (60/150)*rMax, 330);
+          const pM = polar(cx, cy, (120/150)*rMax, 30);
+          const dx = pM.x - pK.x, dy = pM.y - pK.y;
+          const len = Math.hypot(dx, dy);
+          const distPx = (70/150)*rMax;
+          const p2 = { x: p1.x + dx/len*distPx, y: p1.y + dy/len*distPx };
+          el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#22d3ee", "stroke-width": 2.6, class: "vec-anim" }, svg);
+          el("text", { x: (cx+p2.x)/2 + 12, y: (cy+p2.y)/2 + 14, fill: "#67e8f9", "font-size": 11, "font-weight": "bold" }, svg).textContent = "د2 = 68 | ث^ = 31°";
+        }
+      }
+    ],
+    quizzes: [
+      {
+        q: "لو الهدف مرصود من عندنا على اتجاه 090°، إحنا بنقع بالنسبة له في أنهي اتجاه على اللوحة؟",
+        opts: ["090° (شرق)", "270° (غرب)", "180° (جنوب)"],
+        ans: 1,
+        exp: "دايماً الاتجاه العكسي بيفرق 180°: 090° + 180° = 270° (غرب الهدف)."
+      },
+      {
+        q: "المسافة النسبية (س.ن = 70 فولاج) خلال 20 دقيقة اتجابت من سرعة نسبية كام عقدة تقريباً؟",
+        opts: ["21 عقدة", "12 عقدة", "30 عقدة"],
+        ans: 0,
+        exp: "21 × 20 ÷ 60 = 7 ميل بحري = 70 فولاج (لأن الميل البحري = 10 فولاج)."
+      }
+    ]
+  },
+  {
+    id: "keep_station",
+    shortTitle: "2. الاحتفاظ بالموقع مع التشكيل",
+    title: "الاحتفاظ بالموقع عند تغيير خط سير التشكيل",
+    scaleLabel: "مقياس المسافة: 10 فولاج/دائرة | السرعة: 3 عقد/دائرة (3:1)",
+    maxRange: 100,
+    goal: "المطلوب: التشكيل غيّر خط سيره من 000° إلى 320°؛ أوجد خط السير المطلوب لسفينتنا (ع.م = 24) وزمن استعادة موقعها.",
+    givens: [
+      ["خط سير التشكيل السابق", "000° (شمال)"],
+      ["خط السير الجديد خ.ك", "320°"],
+      ["سرعة التشكيل ع.ك", "12 عقدة"],
+      ["موقعنا بالنسبة للقيادة", "090° أخضر / 60 ف.م"],
+      ["سرعتنا ع.م", "24 عقدة"],
+      ["المطلوب", "خ.م وزمن المناورة"]
+    ],
+    answer: "النتيجة النهائية: خط السير المطلوب خ.م = 331° — المسافة النسبية 41 فولاج — الزمن = 20.5 دقيقة.",
+    steps: [
+      {
+        title: "وضع سفينة القيادة (ك) عند المركز",
+        color: "#f59e0b",
+        why: "في مناورات التشكيل نثبت سفينة القيادة دائماً في المركز لأننا نحتفظ بموقعنا بالنسبة لها.",
+        draw: (svg, cx, cy) => {
+          el("circle", { cx, cy, r: 7, fill: "#f59e0b" }, svg);
+          el("text", { x: cx, y: cy + 20, fill: "#fde68a", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "ك (سفينة القيادة)";
+        }
+      },
+      {
+        title: "توقيع موقعنا الحالي (م1) عند 090° بمسافة 60 فولاج",
+        color: "#38bdf8",
+        why: "خط سير التشكيل كان 000° وموقعنا 090° أخضر (يمين القيادة)، فنقع شرقها عند 090° بمسافة 60 فولاج.",
+        draw: (svg, cx, cy, rMax) => {
+          const p1 = polar(cx, cy, (60/100)*rMax, 90);
+          el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#38bdf8", "stroke-width": 2.4, "stroke-dasharray": "5,4", class: "vec-anim" }, svg);
+          el("circle", { cx: p1.x, cy: p1.y, r: 6, fill: "#38bdf8" }, svg);
+          el("text", { x: p1.x, y: p1.y - 12, fill: "#7dd3fc", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "م1 (090° / 60)";
+        }
+      },
+      {
+        title: "توقيع موقعنا الجديد المطلوب (م2) عند 050° بمسافة 60 فولاج",
+        color: "#10b981",
+        why: "لما القيادة لفت 40° شمالاً لليسار (320°)، موقعنا النسبي بيلف معاها 40°: 320° + 90° = 050° بنفس المسافة 60.",
+        draw: (svg, cx, cy, rMax) => {
+          const p1 = polar(cx, cy, (60/100)*rMax, 90);
+          const p2 = polar(cx, cy, (60/100)*rMax, 50);
+          el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#10b981", "stroke-width": 2.4, "stroke-dasharray": "5,4", class: "vec-anim" }, svg);
+          el("circle", { cx: p2.x, cy: p2.y, r: 6, fill: "#10b981" }, svg);
+          el("text", { x: p2.x + 8, y: p2.y - 10, fill: "#6ee7b7", "font-size": 11, "font-weight": "bold" }, svg).textContent = "م2 (050° / 60)";
+          el("path", { d: `M ${p1.x} ${p1.y} A ${(60/100)*rMax} ${(60/100)*rMax} 0 0 0 ${p2.x} ${p2.y}`, fill: "none", stroke: "#10b981", "stroke-width": 1.6, "stroke-dasharray": "3,3" }, svg);
+        }
+      },
+      {
+        title: "رسم ضلع الانتقال النسبي (م1 → م2) بطول 41 فولاج",
+        color: "#a78bfa",
+        why: "ده أقصر مسار نسبي يودينا من موقعنا القديم (م1) للجديد (م2) بالنسبة للقيادة.",
+        draw: (svg, cx, cy, rMax) => {
+          const p1 = polar(cx, cy, (60/100)*rMax, 90);
+          const p2 = polar(cx, cy, (60/100)*rMax, 50);
+          ensureArrowMarker(svg, "arrPur2", "#a78bfa");
+          el("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#a78bfa", "stroke-width": 3.2, "marker-end": "url(#arrPur2)", class: "vec-anim" }, svg);
+          el("text", { x: (p1.x+p2.x)/2 + 12, y: (p1.y+p2.y)/2, fill: "#ddd6fe", "font-size": 11, "font-weight": "bold" }, svg).textContent = "س.ن = 41";
+        }
+      },
+      {
+        title: "رسم متجه سرعة القيادة الجديدة (12 عقدة على 320°)",
+        color: "#f43f5e",
+        why: "بنبدأ مثلث السرعات بمتجه سفينة القيادة الجديد (12 عقدة في اتجاه 320°).",
+        draw: (svg, cx, cy, rMax) => {
+          const pk = polar(cx, cy, (40/100)*rMax, 320);
+          ensureArrowMarker(svg, "arrRed2", "#f43f5e");
+          el("line", { x1: cx, y1: cy, x2: pk.x, y2: pk.y, stroke: "#f43f5e", "stroke-width": 3, "marker-end": "url(#arrRed2)", class: "vec-anim" }, svg);
+          el("text", { x: pk.x - 8, y: pk.y + 14, fill: "#fda4af", "font-size": 10.5, "font-weight": "bold", "text-anchor": "end" }, svg).textContent = "ع.ك = 12 / 320°";
+        }
+      },
+      {
+        title: "مد موازٍ لـ (م1→م2) من رأس (ع.ك) وقطعه بدائرة 24 عقدة",
+        color: "#22d3ee",
+        why: "نقطة التقاطع مع دائرة سرعتنا (24 عقدة) تدينا خط السير المطلوب 331° والسرعة النسبية 12 عقدة (بالقسمة على 6: 12 ÷ 6 = 2 فولاج/دقيقة)، إذن زمن التنفيذ = 41 ÷ 2 = 20.5 دقيقة.",
+        draw: (svg, cx, cy, rMax) => {
+          const pk = polar(cx, cy, (40/100)*rMax, 320);
+          const pm = polar(cx, cy, (80/100)*rMax, 331);
+          el("circle", { cx, cy, r: (80/100)*rMax, fill: "none", stroke: "#22d3ee", "stroke-width": 1.3, "stroke-dasharray": "4,4" }, svg);
+          ensureArrowMarker(svg, "arrCyn2", "#22d3ee");
+          el("line", { x1: pk.x, y1: pk.y, x2: pm.x, y2: pm.y, stroke: "#a78bfa", "stroke-width": 2.4, "stroke-dasharray": "5,3", class: "vec-anim" }, svg);
+          el("line", { x1: cx, y1: cy, x2: pm.x, y2: pm.y, stroke: "#22d3ee", "stroke-width": 3.4, "marker-end": "url(#arrCyn2)", class: "vec-anim" }, svg);
+          el("text", { x: pm.x, y: pm.y - 10, fill: "#67e8f9", "font-size": 11.5, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "خ.م = 331° (ع.م=24)";
+        }
+      }
+    ],
+    quizzes: [
+      {
+        q: "لما القيادة غيّرت خط سيرها من 000° إلى 320°، موقعنا النسبي (090° أخضر) بقى كام حقيقي؟",
+        opts: ["050°", "130°", "320°"],
+        ans: 0,
+        exp: "320° + 90° = 410°، ونطرح 360° فيطلع 050° حقيقي."
+      },
+      {
+        q: "مين السفينة اللي بنثبتها دايماً في مركز لوحة 5090 في مسائل الاحتفاظ بالموقع؟",
+        opts: ["سفينة القيادة (المرجعية)", "أقرب غواصة معادية", "خط السير الجديد"],
+        ans: 0,
+        exp: "لأننا بنحافظ على مكاننا بالنسبة لسفينة القيادة، فتثبيتها في المركز بيخلي موقعنا القديم والجديد يظهروا فوراً كدائرة حولها."
+      }
+    ]
+  },
+  {
+    id: "escape_slower",
+    shortTitle: "3. الهروب من سفينة أبطأ",
+    title: "الهروب من سفينة ذات سرعة أقل (غواصة)",
+    scaleLabel: "مقياس المسافة: 15 فولاج/دائرة | السرعة: 5 عقد/دائرة (5:1)",
+    maxRange: 150,
+    goal: "المطلوب: الابتعاد عن غواصة بسرعة 18 عقدة لمسافة 40 فولاج بأقصر زمن ممكن (سفينتنا بسرعة 30 عقدة).",
+    givens: [
+      ["موقع الغواصة", "040° / د1 = 100 ف.م"],
+      ["سرعة الغواصة ع.ك", "18 عقدة"],
+      ["مسافة الابتعاد المطلوبة", "40 فولاج"],
+      ["سرعتنا ع.م", "30 عقدة"],
+      ["الزاوية الحرجة", "120°"],
+      ["المطلوب", "خطا سير الهروب والزمن"]
+    ],
+    answer: "النتيجة النهائية: خطا سير الهروب هما 099° و 341° — المسافة النسبية 92 فولاج — الزمن = 23 دقيقة.",
+    steps: [
+      {
+        title: "تحديد موقع الغواصة (ك) على اتجاه 040° ومدى 100 فولاج",
+        color: "#f43f5e",
+        why: "نحدد اتجاه ومدى الغواصة لتوضيح موقع الخطر الأساسي قبل رسم دائرة الأمان.",
+        draw: (svg, cx, cy, rMax) => {
+          const pk = polar(cx, cy, (100/150)*rMax, 40);
+          el("circle", { cx, cy, r: 5, fill: "#38bdf8" }, svg);
+          el("line", { x1: cx, y1: cy, x2: pk.x, y2: pk.y, stroke: "#f43f5e", "stroke-width": 2.4, "stroke-dasharray": "5,4", class: "vec-anim" }, svg);
+          el("circle", { cx: pk.x, cy: pk.y, r: 6.5, fill: "#f43f5e" }, svg);
+          el("text", { x: pk.x + 8, y: pk.y - 6, fill: "#fda4af", "font-size": 11, "font-weight": "bold" }, svg).textContent = "غواصة 040°/100";
+        }
+      },
+      {
+        title: "رسم دائرة الابتعاد الآمن حول الغواصة (نق = 40 فولاج)",
+        color: "#f59e0b",
+        why: "هدفنا إننا نخرج برا مدى 40 فولاج من الغواصة، فبنرسم دائرة الأمان حولها.",
+        draw: (svg, cx, cy, rMax) => {
+          const pk = polar(cx, cy, (100/150)*rMax, 40);
+          el("circle", { cx: pk.x, cy: pk.y, r: (40/150)*rMax, fill: "rgba(245,158,11,0.12)", stroke: "#f59e0b", "stroke-width": 2.2 }, svg);
+          el("text", { x: pk.x, y: pk.y + (40/150)*rMax + 14, fill: "#fde68a", "font-size": 10, "text-anchor": "middle" }, svg).textContent = "نق الأمان = 40";
+        }
+      },
+      {
+        title: "رسم مماسّي السرعة (حل 1: 099° | حل 2: 341°)",
+        color: "#a78bfa",
+        why: "بما إن سرعتنا (30) أكبر من الغواصة (18)، الزاوية الحرجة 120° بتطلع خطين سير مثاليين لتعظيم سرعة الابتعاد.",
+        draw: (svg, cx, cy, rMax) => {
+          const pRight = polar(cx, cy, (120/150)*rMax, 99);
+          const pLeft = polar(cx, cy, (120/150)*rMax, 341);
+          ensureArrowMarker(svg, "arrGrn3", "#10b981");
+          ensureArrowMarker(svg, "arrCyn3", "#22d3ee");
+          el("line", { x1: cx, y1: cy, x2: pRight.x, y2: pRight.y, stroke: "#10b981", "stroke-width": 3, "marker-end": "url(#arrGrn3)", class: "vec-anim" }, svg);
+          el("line", { x1: cx, y1: cy, x2: pLeft.x, y2: pLeft.y, stroke: "#22d3ee", "stroke-width": 3, "marker-end": "url(#arrCyn3)", class: "vec-anim" }, svg);
+          el("text", { x: pRight.x, y: pRight.y + 16, fill: "#6ee7b7", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "حل (1): 099°";
+          el("text", { x: pLeft.x - 10, y: pLeft.y - 10, fill: "#67e8f9", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "حل (2): 341°";
+        }
+      },
+      {
+        title: "تظليل قطاع الهروب وحساب الزمن (23 دقيقة)",
+        color: "#10b981",
+        why: "بنختار بين 099° و341° حسب الأمان الملاحي أو خط سيرنا الأصلي، وبما إن السرعة النسبية 24 عقدة (بالقسمة على 6: 24 ÷ 6 = 4 فولاج/دقيقة)، إذن الزمن = 92 ÷ 4 = 23 دقيقة.",
+        draw: (svg, cx, cy, rMax) => {
+          const pR = polar(cx, cy, (90/150)*rMax, 99);
+          const pL = polar(cx, cy, (90/150)*rMax, 341);
+          el("path", { d: `M ${cx} ${cy} L ${pL.x} ${pL.y} A ${(90/150)*rMax} ${(90/150)*rMax} 0 0 1 ${pR.x} ${pR.y} Z`, fill: "rgba(16,185,129,0.14)", stroke: "none" }, svg);
+          el("text", { x: cx, y: cy + 50, fill: "#d1fae5", "font-size": 12, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "الزمن = 92 ÷ 4 = 23 دقيقة";
+        }
+      }
+    ],
+    quizzes: [
+      {
+        q: "إمتى نقدر نهرب من هدف في مساحة واسعة وبأكتر من خيار؟",
+        opts: ["لما سرعتنا تكون أكبر من سرعة الهدف (ع.م > ع.ك)", "لما سرعتنا تكون أقل من سرعة الهدف", "لما نقف مكاننا"],
+        ans: 0,
+        exp: "التفوق في السرعة بيخلينا نقدر نبعد عن أي دائرة خطر حول الهدف بأقل زمن ممكن."
+      },
+      {
+        q: "لو عندنا حلين للهروب (099° و 341°)، إزاي القائد بيختار بينهم؟",
+        opts: ["الأقرب لخط السير الأصلي والأبعد عن المياه الضحلة أو المخاطر", "دايماً 099° من غير تفكير", "اللي بيقرب من الغواصة"],
+        ans: 0,
+        exp: "الحلين متكافئين رياضياً، فالاختيار بيكون تكتيكياً وملاحياً حسب العمق والأمان والوجهة."
+      }
+    ]
+  },
+  {
+    id: "escape_faster",
+    shortTitle: "4. الهروب من سفينة أسرع",
+    title: "الهروب من سفينة ذات سرعة أكبر (مدمرة)",
+    scaleLabel: "مقياس المسافة: 20 فولاج/دائرة | السرعة: 3 عقد/دائرة (3:1)",
+    maxRange: 200,
+    goal: "المطلوب: تحديد قطاعي الهروب الآمنين من مدمرة أسرع منا (18 > 12 عقدة) واختيار الأنسب لخط سير الكاسحة شمال.",
+    givens: [
+      ["موقع المدمرة", "090° / د1 = 160 ف.م"],
+      ["سرعة المدمرة ع.ك", "18 عقدة"],
+      ["مدى كشف المدمرة", "100 فولاج"],
+      ["سرعة الكاسحة ع.م", "12 عقدة"],
+      ["خط سير الكاسحة", "000° (شمال)"],
+      ["المطلوب", "قطاعات الهروب الآمنة"]
+    ],
+    answer: "النتيجة النهائية: قطاعا الهروب هما (1): 300°–005° و(2): 170°–250°. يُختار القطاع (1) لأنه الأقرب للشمال.",
+    steps: [
+      {
+        title: "توقيع موقع المدمرة (090° / 160) ومدى الكشف (100)",
+        color: "#f43f5e",
+        why: "لأن العدو أسرع منا، لازم نمنع دخولنا جوه دائرة كشفه (100 فولاج).",
+        draw: (svg, cx, cy, rMax) => {
+          const pk = polar(cx, cy, (160/200)*rMax, 90);
+          el("circle", { cx, cy, r: 5, fill: "#38bdf8" }, svg);
+          el("circle", { cx: pk.x, cy: pk.y, r: 6.5, fill: "#f43f5e" }, svg);
+          el("circle", { cx: pk.x, cy: pk.y, r: (100/200)*rMax, fill: "rgba(244,63,94,0.12)", stroke: "#f43f5e", "stroke-width": 2, "stroke-dasharray": "6,4" }, svg);
+          el("text", { x: pk.x - 10, y: pk.y - 12, fill: "#fda4af", "font-size": 10.5, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "كشف 100";
+        }
+      },
+      {
+        title: "تحديد القطاع (1) الشمالي: 300°–005°",
+        color: "#10b981",
+        why: "أي خط سير داخل القطاع ده يضمن إفلات الكاسحة شمالاً خارج مدى كشف المدمرة.",
+        draw: (svg, cx, cy, rMax) => {
+          const pA = polar(cx, cy, (150/200)*rMax, 300);
+          const pB = polar(cx, cy, (150/200)*rMax, 5);
+          el("path", { d: `M ${cx} ${cy} L ${pA.x} ${pA.y} A ${(150/200)*rMax} ${(150/200)*rMax} 0 0 1 ${pB.x} ${pB.y} Z`, fill: "rgba(16,185,129,0.22)", stroke: "#10b981", "stroke-width": 2.2 }, svg);
+          el("text", { x: cx - 35, y: cy - 105, fill: "#6ee7b7", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "القطاع (1) ✓";
+          el("text", { x: cx - 35, y: cy - 90, fill: "#d1fae5", "font-size": 9.5, "text-anchor": "middle" }, svg).textContent = "300° – 005°";
+        }
+      },
+      {
+        title: "تحديد القطاع (2) الجنوبي: 170°–250°",
+        color: "#f59e0b",
+        why: "القطاع الثاني جنوباً آمن أيضاً، لكنه يبعدنا عن خط سيرنا الأصلي.",
+        draw: (svg, cx, cy, rMax) => {
+          const pA = polar(cx, cy, (150/200)*rMax, 170);
+          const pB = polar(cx, cy, (150/200)*rMax, 250);
+          el("path", { d: `M ${cx} ${cy} L ${pA.x} ${pA.y} A ${(150/200)*rMax} ${(150/200)*rMax} 0 0 1 ${pB.x} ${pB.y} Z`, fill: "rgba(245,158,11,0.18)", stroke: "#f59e0b", "stroke-width": 2 }, svg);
+          el("text", { x: cx - 40, y: cy + 98, fill: "#fde68a", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "القطاع (2)";
+          el("text", { x: cx - 40, y: cy + 113, fill: "#fef3c7", "font-size": 9.5, "text-anchor": "middle" }, svg).textContent = "170° – 250°";
+        }
+      },
+      {
+        title: "رسم خط سير الكاسحة الأصلي (000°) لاختيار القطاع (1)",
+        color: "#22d3ee",
+        why: "خط سيرنا شمال (000°) بيقع جوه القطاع (1) بالفعل، إذن نختاره فوراً بأقل مناورة.",
+        draw: (svg, cx, cy, rMax) => {
+          const pN = polar(cx, cy, (175/200)*rMax, 0);
+          ensureArrowMarker(svg, "arrCyn4", "#22d3ee");
+          el("line", { x1: cx, y1: cy, x2: pN.x, y2: pN.y, stroke: "#22d3ee", "stroke-width": 3, "stroke-dasharray": "6,3", "marker-end": "url(#arrCyn4)", class: "vec-anim" }, svg);
+          el("text", { x: pN.x + 8, y: pN.y + 12, fill: "#67e8f9", "font-size": 11, "font-weight": "bold" }, svg).textContent = "خط سيرنا 000°";
+        }
+      }
+    ],
+    quizzes: [
+      {
+        q: "ليه في الهروب من سفينة أسرع منا بنهتم جداً بمدى الكشف (100 فولاج)؟",
+        opts: ["لأن لو شافتنا هتقدر تلحقنا بسرعة بسبب تفوق سرعتها", "عشان نستعرض قدامها", "لأن السرعة ملهاش علاقة"],
+        ans: 0,
+        exp: "النجاة هنا تعتمد على عدم الدخول في دائرة الكشف والبقاء في قطاع آمن بعيد عن رؤيتها."
+      },
+      {
+        q: "لو خط سير الكاسحة 000° (شمال)، أنهي قطاع هروب هو الأنسب؟",
+        opts: ["القطاع (1): 300°–005°", "القطاع (2): 170°–250°", "الاتجاه 090° نحو المدمرة"],
+        ans: 0,
+        exp: "لأن 000° يقع مباشرة داخل القطاع (1) بين 300° و005°."
+      }
+    ]
+  },
+  {
+    id: "heli_dot",
+    shortTitle: "5. هبوط الطائرة الهل (DOT)",
+    title: "إيجاد خط سير وسرعة هبوط الطائرة الهل (DOT METHOD)",
+    scaleLabel: "مقياس السرعة: 4 عقد/دائرة (4:1)",
+    maxRange: 40,
+    goal: "المطلوب: توليد رياح نسبية 030° أخضر / 25 عقدة لهبوط الهل بأمان على سطح السفينة.",
+    givens: [
+      ["خط سير السفينة الحالي", "315° صح"],
+      ["سرعة السفينة الحالية", "12 عقدة"],
+      ["الرياح النسبية المرصودة", "060° أحمر / 22 عقدة"],
+      ["الرياح النسبية المطلوبة", "030° أخضر / 25 عقدة"],
+      ["الطريقة", "DOT METHOD"],
+      ["المطلوب", "الحلين الأبطأ والأسرع"]
+    ],
+    answer: "النتيجة النهائية: الحل الأول (أبطأ وعملي): 180° / 7.5 عقدة — الحل الثاني (سريع جداً): 082° / 35.2 عقدة.",
+    steps: [
+      {
+        title: "رسم متجه السفينة الحالي (315° / 12 عقدة)",
+        color: "#38bdf8",
+        why: "نبدأ بمتجه حركة السفينة الحالي من المركز (3 دوائر بمقياس 4 عقد/دائرة).",
+        draw: (svg, cx, cy, rMax) => {
+          const p = polar(cx, cy, (12/40)*rMax, 315);
+          ensureArrowMarker(svg, "arrBlue5", "#38bdf8");
+          el("line", { x1: cx, y1: cy, x2: p.x, y2: p.y, stroke: "#38bdf8", "stroke-width": 3, "marker-end": "url(#arrBlue5)", class: "vec-anim" }, svg);
+          el("text", { x: p.x - 8, y: p.y - 6, fill: "#7dd3fc", "font-size": 10.5, "font-weight": "bold", "text-anchor": "end" }, svg).textContent = "سفينة 315°/12";
+        }
+      },
+      {
+        title: "توقيع الرياح النسبية المرصودة (255° / 22 عقدة)",
+        color: "#f43f5e",
+        why: "060° أحمر يعني يسار خط السير بـ 60°: 315° - 60° = 255°؛ وبكده نستخرج متجه الرياح الحقيقية الثابت.",
+        draw: (svg, cx, cy, rMax) => {
+          const pw = polar(cx, cy, (22/40)*rMax, 255);
+          ensureArrowMarker(svg, "arrRed5", "#f43f5e");
+          el("line", { x1: cx, y1: cy, x2: pw.x, y2: pw.y, stroke: "#f43f5e", "stroke-width": 2.6, "stroke-dasharray": "5,3", "marker-end": "url(#arrRed5)", class: "vec-anim" }, svg);
+          el("text", { x: pw.x, y: pw.y + 15, fill: "#fda4af", "font-size": 10, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "رياح نسبية 255°/22";
+        }
+      },
+      {
+        title: "الحل الأول (سرعة أقل): 180° / 7.5 عقدة",
+        color: "#10b981",
+        why: "التقاطع الأول يعطي مناورة هادئة وعملية جداً بسرعة 7.5 عقدة فقط وخط سير جنوب (180°).",
+        draw: (svg, cx, cy, rMax) => {
+          const p1 = polar(cx, cy, (7.5/40)*rMax, 180);
+          ensureArrowMarker(svg, "arrGrn5", "#10b981");
+          el("line", { x1: cx, y1: cy, x2: p1.x, y2: p1.y, stroke: "#10b981", "stroke-width": 3.2, "marker-end": "url(#arrGrn5)", class: "vec-anim" }, svg);
+          el("text", { x: p1.x, y: p1.y + 18, fill: "#6ee7b7", "font-size": 11, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "حل (1): 180° / 7.5 عقدة";
+        }
+      },
+      {
+        title: "الحل الثاني (سرعة أعلى): 082° / 35.2 عقدة",
+        color: "#f59e0b",
+        why: "التقاطع الثاني يطلب سرعة عالية جداً (35.2 عقدة) غالباً فوق طاقة معظم السفن، لذلك يُفضّل الحل الأول.",
+        draw: (svg, cx, cy, rMax) => {
+          const p2 = polar(cx, cy, (35.2/40)*rMax, 82);
+          ensureArrowMarker(svg, "arrGold5", "#f59e0b");
+          el("line", { x1: cx, y1: cy, x2: p2.x, y2: p2.y, stroke: "#f59e0b", "stroke-width": 3.2, "marker-end": "url(#arrGold5)", class: "vec-anim" }, svg);
+          el("text", { x: p2.x - 12, y: p2.y - 10, fill: "#fde68a", "font-size": 10.5, "font-weight": "bold", "text-anchor": "end" }, svg).textContent = "حل (2): 082° / 35.2 عقدة";
+        }
+      }
+    ],
+    quizzes: [
+      {
+        q: "لو السفينة على خط سير 315° والرياح النسبية 060° أحمر، اتجاه الرياح الحقيقي على البوصلة كام؟",
+        opts: ["255°", "015°", "315°"],
+        ans: 0,
+        exp: "أحمر يعني يسار خط السير فنطرح: 315° - 60° = 255°."
+      },
+      {
+        q: "ليه بنختار الحل الأول (180° / 7.5 عقدة) بدل الحل الثاني (082° / 35.2 عقدة)؟",
+        opts: ["لأنه سرعة عملية وآمنة وموفرة للوقود ومتاحة لجميع السفن", "لأن 35.2 عقدة أبطأ", "لأنه دايماً شمال"],
+        ans: 0,
+        exp: "35.2 عقدة تتجاوز السرعة القصوى لكثير من القطع البحرية، بينما 7.5 عقدة متاحة وهادئة لهبوط الهل."
+      }
+    ]
+  },
+  {
+    id: "scout",
+    shortTitle: "6. الاستكشاف والانضمام للتشكيل",
+    title: "الاستكشاف على اتجاه معين ثم العودة والانضمام للتشكيل",
+    scaleLabel: "مقياس السرعة: 4 عقد/دائرة (4:1)",
+    maxRange: 40,
+    goal: "المطلوب: التشكيل يتحرك على 040° بسرعة 24 عقدة، وسفينتنا تنطلق للاستكشاف على 010° بسرعة 30 عقدة ثم تعود للانضمام.",
+    givens: [
+      ["خط سير التشكيل", "040°"],
+      ["سرعة التشكيل ع.ك", "24 عقدة"],
+      ["اتجاه الاستكشاف", "010°"],
+      ["سرعة الاستكشاف ع.م", "30 عقدة"],
+      ["المهمة", "استكشاف وعودة"],
+      ["المطلوب", "خط سير العودة"]
+    ],
+    answer: "النتيجة النهائية: خط سير الاستكشاف = 010° — خط سير العودة والانضمام = 085°.",
+    steps: [
+      {
+        title: "رسم متجه حركة التشكيل (040° / 24 عقدة)",
+        color: "#f43f5e",
+        why: "نثبت حركة التشكيل الأساسية أولاً لأننا في الآخر هنرجع نتقابل معاه وهو بيتحرك.",
+        draw: (svg, cx, cy, rMax) => {
+          const pk = polar(cx, cy, (24/40)*rMax, 40);
+          ensureArrowMarker(svg, "arrRed6", "#f43f5e");
+          el("line", { x1: cx, y1: cy, x2: pk.x, y2: pk.y, stroke: "#f43f5e", "stroke-width": 3, "marker-end": "url(#arrRed6)", class: "vec-anim" }, svg);
+          el("text", { x: pk.x + 8, y: pk.y - 6, fill: "#fda4af", "font-size": 11, "font-weight": "bold" }, svg).textContent = "التشكيل 040° / 24";
+        }
+      },
+      {
+        title: "رسم خط سير الاستكشاف المطلوب (010° / 30 عقدة)",
+        color: "#38bdf8",
+        why: "نرسم مسار الذهاب للاستكشاف على 010° بسرعة 30 عقدة (7.5 دوائر بمقياس 4:1).",
+        draw: (svg, cx, cy, rMax) => {
+          const po = polar(cx, cy, (30/40)*rMax, 10);
+          ensureArrowMarker(svg, "arrBlue6", "#38bdf8");
+          el("line", { x1: cx, y1: cy, x2: po.x, y2: po.y, stroke: "#38bdf8", "stroke-width": 3, "marker-end": "url(#arrBlue6)", class: "vec-anim" }, svg);
+          el("text", { x: po.x - 10, y: po.y - 6, fill: "#7dd3fc", "font-size": 11, "font-weight": "bold", "text-anchor": "end" }, svg).textContent = "استكشاف 010° / 30";
+        }
+      },
+      {
+        title: "مد ضلع السرعة النسبية للعودة",
+        color: "#a78bfa",
+        why: "المسار النسبي للعودة هو نفس خط الذهاب في الاتجاه العكسي، فنمد الخط ليقطع دائرة سرعتنا (30 عقدة).",
+        draw: (svg, cx, cy, rMax) => {
+          const pk = polar(cx, cy, (24/40)*rMax, 40);
+          const pr = polar(cx, cy, (30/40)*rMax, 85);
+          el("circle", { cx, cy, r: (30/40)*rMax, fill: "none", stroke: "#a78bfa", "stroke-width": 1.3, "stroke-dasharray": "4,4" }, svg);
+          el("line", { x1: pk.x, y1: pk.y, x2: pr.x, y2: pr.y, stroke: "#a78bfa", "stroke-width": 2.4, "stroke-dasharray": "5,4", class: "vec-anim" }, svg);
+        }
+      },
+      {
+        title: "رسم خط سير العودة والانضمام (085° / 30 عقدة)",
+        color: "#10b981",
+        why: "التقاطع مع دائرة سرعتنا يطلع خط سير العودة الدقيق = 085° للالتقاء بالتشكيل دون إهدار وقت.",
+        draw: (svg, cx, cy, rMax) => {
+          const pr = polar(cx, cy, (30/40)*rMax, 85);
+          ensureArrowMarker(svg, "arrGrn6", "#10b981");
+          el("line", { x1: cx, y1: cy, x2: pr.x, y2: pr.y, stroke: "#10b981", "stroke-width": 3.4, "marker-end": "url(#arrGrn6)", class: "vec-anim" }, svg);
+          el("text", { x: pr.x, y: pr.y + 18, fill: "#6ee7b7", "font-size": 11.5, "font-weight": "bold", "text-anchor": "middle" }, svg).textContent = "خط سير العودة = 085°";
+        }
+      }
+    ],
+    quizzes: [
+      {
+        q: "ليه خط سير العودة (085°) مش مجرد عكس خط سير الاستكشاف (190°)؟",
+        opts: ["لأن التشكيل متحرك ومش واقف مكانه طول فترة الاستكشاف", "لأن البوصلة اتغيرت", "لأن السرعة بقت صفر"],
+        ans: 0,
+        exp: "التشكيل بيكون مشي مسافة على 040°، فلازم نعوض حركته فننطلق على 085° لنقابله."
+      },
+      {
+        q: "إيه مقياس النسبة الأنسب لرسم سرعة 30 عقدة على اللوحة؟",
+        opts: ["3:1 أو 4:1", "1:1 (حتى 10)", "2:1 (حتى 20)"],
+        ans: 0,
+        exp: "مقياس 3:1 أو 4:1 بيستوعب 30 عقدة جوه حدود الدوائر الـ 10 بكل وضوح."
+      }
+    ]
+  }
+];
+
+let currentProbIdx = 0;
+let currentStep = 1;
+let autoTimer = null;
+const caseQuizAnswers = {}; // key: `${probIdx}-${qi}` => oi
+
+function stopAuto() {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+  document.getElementById("autoPlayBtn").textContent = "تشغيل تلقائي";
+}
+
+function drawProblemBoard() {
+  const p = PROBLEMS[currentProbIdx];
+  const svg = document.getElementById("probSvg");
+  svg.innerHTML = "";
+  const cx = 300, cy = 300, rMax = 240;
+
+  el("rect", { x: 0, y: 0, width: 600, height: 600, fill: "#061824" }, svg);
+  for (let i = 1; i <= 10; i++) {
+    const r = (i/10)*rMax;
+    el("circle", { cx, cy, r, fill: "none", stroke: i%5===0 ? "#24749c" : "#154059", "stroke-width": i%5===0 ? 1.4 : 0.85 }, svg);
+    if (i % 2 === 0) {
+      el("text", { x: cx + 4, y: cy - r + 11, fill: "#5a91b2", "font-size": 9 }, svg).textContent = String(Math.round((p.maxRange/10)*i));
+    }
+  }
+  for (let d = 0; d < 360; d += 10) {
+    const a = polar(cx, cy, rMax*0.08, d);
+    const b = polar(cx, cy, rMax, d);
+    el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: d%90===0 ? "#287aa3" : "#113247", "stroke-width": d%90===0 ? 1.3 : 0.7 }, svg);
+    if (d % 30 === 0) {
+      const t = polar(cx, cy, rMax + 22, d);
+      el("text", { x: t.x, y: t.y + 4, fill: d%90===0 ? "#f8fafc" : "#93b4cf", "font-size": d%90===0 ? 11.5 : 9.5, "font-weight": d%90===0 ? "bold" : "normal", "text-anchor": "middle" }, svg).textContent = String(d).padStart(3,"0") + "°";
+    }
+  }
+  for (let i = 0; i < currentStep; i++) {
+    p.steps[i].draw(svg, cx, cy, rMax);
+  }
+}
+
+function renderCaseQuiz() {
+  const p = PROBLEMS[currentProbIdx];
+  document.getElementById("caseQuizTitle").textContent = `اختبر فهمك في: ${p.shortTitle} (مع التصحيح الفوري)`;
+  const c = document.getElementById("caseQuizContainer");
+  c.innerHTML = p.quizzes.map((item, qi) => {
+    const key = `${currentProbIdx}-${qi}`;
+    const picked = caseQuizAnswers[key];
+    const fbClass = picked === undefined ? "" : (picked === item.ans ? "ok" : "bad");
+    const fbText = picked === undefined ? "" : (picked === item.ans ? "إجابة صحيحة! " + item.exp : "إجابة غير صحيحة. " + item.exp);
+    return `<div class="quiz-q">
+      <p>${qi + 1}) ${item.q}</p>
+      <div class="quiz-opts">
+        ${item.opts.map((o, oi) => {
+          let cls = "quiz-opt";
+          if (picked !== undefined) {
+            if (oi === item.ans) cls += " correct";
+            else if (oi === picked) cls += " wrong";
+          }
+          return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}" ${picked !== undefined ? "disabled" : ""}>${o}</button>`;
+        }).join("")}
+      </div>
+      <div class="quiz-feedback ${fbClass}">${fbText}</div>
+    </div>`;
+  }).join("");
+
+  let caseOk = 0;
+  p.quizzes.forEach((item, qi) => {
+    if (caseQuizAnswers[`${currentProbIdx}-${qi}`] === item.ans) caseOk++;
+  });
+  document.getElementById("caseQuizScore").textContent = `درجة الحالة: ${caseOk} / ${p.quizzes.length}`;
+
+  let totalOk = 0, totalAll = 0;
+  PROBLEMS.forEach((pr, pi) => {
+    pr.quizzes.forEach((item, qi) => {
+      totalAll++;
+      if (caseQuizAnswers[`${pi}-${qi}`] === item.ans) totalOk++;
+    });
+  });
+  document.getElementById("totalQuizScore").textContent = `إجمالي درجات الاختبارات: ${totalOk} / ${totalAll}`;
+
+  c.querySelectorAll(".quiz-opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      caseQuizAnswers[`${currentProbIdx}-${btn.dataset.qi}`] = Number(btn.dataset.oi);
+      renderCaseQuiz();
+    });
+  });
+}
+
+function updateProblemUI() {
+  const p = PROBLEMS[currentProbIdx];
+  document.getElementById("probTitle").textContent = p.title;
+  document.getElementById("scaleBadge").textContent = p.scaleLabel;
+  document.getElementById("probGoal").textContent = p.goal;
+  document.getElementById("stepCounter").textContent = `خطوة ${currentStep} / ${p.steps.length}`;
+  document.getElementById("stepBar").style.width = `${(currentStep / p.steps.length) * 100}%`;
+  document.getElementById("givensGrid").innerHTML = p.givens.map(([k, v]) => `<div class="given-item"><span class="muted">${k}</span><strong>${v}</strong></div>`).join("");
+  document.getElementById("prevStepBtn").disabled = currentStep === 0;
+  document.getElementById("nextStepBtn").disabled = currentStep >= p.steps.length;
+  document.getElementById("tapPrompt").textContent = currentStep < p.steps.length
+    ? `اضغط في أي مكان على الصورة لإظهار الضلع رقم (${currentStep + 1}): ${p.steps[currentStep].title}`
+    : "اكتمل رسم المسألة بالكامل — جاوب على أسئلة الاختبار بالأسفل أو اختر حالة أخرى.";
+
+  const box = document.getElementById("currentStepBox");
+  if (currentStep === 0) {
+    box.innerHTML = `<strong>جاهز للبدء!</strong><p class="small muted" style="margin:6px 0 0;">اضغط مباشرة على لوحة المناورات (أو زر «الخطوة التالية») ليرسم لك أول ضلع ويشرح سبب اتجاهه.</p>`;
+  } else {
+    const s = p.steps[currentStep - 1];
+    box.style.borderRightColor = s.color;
+    box.innerHTML = `<strong style="color:${s.color}">الخطوة ${currentStep}: ${s.title}</strong><div class="why-box"><strong>ليه حركنا الضلع في الاتجاه ده؟</strong><br>${s.why}</div>`;
+  }
+
+  const list = document.getElementById("stepList");
+  list.innerHTML = p.steps.map((s, idx) => {
+    const cls = idx + 1 === currentStep ? "current" : (idx + 1 < currentStep ? "done" : "");
+    return `<li class="${cls}" data-step="${idx + 1}"><span class="dot-color" style="background:${s.color}"></span><span>${idx + 1}. ${s.title}</span></li>`;
+  }).join("");
+  list.querySelectorAll("li").forEach(li => {
+    li.addEventListener("click", () => {
+      stopAuto();
+      currentStep = Number(li.dataset.step);
+      updateProblemUI();
+    });
+  });
+
+  document.getElementById("finalAnswerBox").innerHTML = `<strong>${p.answer}</strong>`;
+  document.querySelectorAll("#probPills .pill").forEach((b, i) => b.classList.toggle("active", i === currentProbIdx));
+  drawProblemBoard();
+  renderCaseQuiz();
+}
+
+function selectProblem(idx) {
+  stopAuto();
+  currentProbIdx = idx;
+  currentStep = 1;
+  document.getElementById("finalAnswerBox").style.display = "none";
+  updateProblemUI();
+}
+
+const probPills = document.getElementById("probPills");
+PROBLEMS.forEach((p, idx) => {
+  const b = document.createElement("button");
+  b.className = "pill";
+  b.textContent = p.shortTitle;
+  b.addEventListener("click", () => selectProblem(idx));
+  probPills.appendChild(b);
+});
+
+document.getElementById("probBoardWrap").addEventListener("click", () => {
+  const p = PROBLEMS[currentProbIdx];
+  if (currentStep < p.steps.length) { currentStep++; updateProblemUI(); }
+});
+document.getElementById("nextStepBtn").addEventListener("click", () => {
+  stopAuto();
+  const p = PROBLEMS[currentProbIdx];
+  if (currentStep < p.steps.length) { currentStep++; updateProblemUI(); }
+});
+document.getElementById("prevStepBtn").addEventListener("click", () => {
+  stopAuto();
+  if (currentStep > 0) { currentStep--; updateProblemUI(); }
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  stopAuto();
+  currentStep = 0;
+  document.getElementById("finalAnswerBox").style.display = "none";
+  updateProblemUI();
+});
+document.getElementById("toggleAnswerBtn").addEventListener("click", () => {
+  const elBox = document.getElementById("finalAnswerBox");
+  elBox.style.display = elBox.style.display === "none" ? "block" : "none";
+});
+document.getElementById("autoPlayBtn").addEventListener("click", () => {
+  if (autoTimer) { stopAuto(); return; }
+  const p = PROBLEMS[currentProbIdx];
+  if (currentStep >= p.steps.length) currentStep = 0;
+  document.getElementById("autoPlayBtn").textContent = "إيقاف مؤقت";
+  autoTimer = setInterval(() => {
+    if (currentStep < p.steps.length) { currentStep++; updateProblemUI(); }
+    else stopAuto();
+  }, 1600);
+});
+updateProblemUI();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
